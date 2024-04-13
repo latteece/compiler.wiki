@@ -18,7 +18,7 @@ The code above will create a new macro named `addComments`. When called, this ma
 
 **Note** that
 - using empty parentheses create a parameter named with an empty string. So `def a = "..."` (-> 0 parameters) is not equal to `def a() = "..."` (-> 1 parameter). In the latter case, the parameter can be used in the macro content with `<>`.
-- parameters are seperated only by commas (`,`) so parameters' names cannot contain commas. Moreover, `def a(p1, p2) = ...` will create a new macro with 2 parameters named "p" and " p2" (including the space character!). Trying to access the second parameter using `<p2>` will generate an error.
+- parameters are seperated only by commas (`,`) so parameters' names cannot contain commas. Moreover, `def a(p1, p2) = ...` will create a new macro with 2 parameters named "p1" and " p2" (including the space character!). Trying to access the second parameter using `<p2>` will generate an error.
 - macros have to be defined in order. Calling in the content of a macro, another macro defined later will not work.
 
 ## Call
