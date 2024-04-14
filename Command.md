@@ -1,0 +1,1 @@
+Command are the center of this project. They allow you to generate a DDNet rules file that can be used
