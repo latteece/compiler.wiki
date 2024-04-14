@@ -12,7 +12,7 @@ A tile can be represented by a square, on which we draw an arrow from top left c
 
 This is a tile with a default direction `+0`. When the sign is `-`, the arrow is reversed.
 
-![dir minus 0](https://github.com/lomination/ddnettools/assets/92266764/b28e93c0-d33a-4fa9-97cd-67cfdfba03d4)
+![dir minus zero](https://github.com/lomination/ddnettools/assets/92266764/b28e93c0-d33a-4fa9-97cd-67cfdfba03d4)
 
 This is a tile with a direction `-0`. It corresponds to vertical flip noted `XFLIP` in DDNet rules language.
 
@@ -29,13 +29,13 @@ Then, you must add a number. This number will define the number of rotation
 
 ### examples tab
 
-|direction | corresponding transformations | DDNet rules | diagram
-
-`+0` | none | `NONE` | see
-`+1` | clockwise rotation | `ROTATE` | see
-`+2` | clockwise rotation twice | `XFLIP YFLIP` | see
-`+3` | clockwise rotation three times | `XFLIP YFLIP ROTATE` | see
-`-0` | vertical flip | `XFLIP` | see
-`-1` | vertical flip and anticlockwise rotation | `YFLIP ROTATE` | see
-`-2` | vertical flip and anticlockwise rotation twice | `YFLIP` | see
-`-3` | vertical flip and anticlockwise rotation twice | `XFLIP ROTATE` | see
+| Direction | Corresponding transformations                  | DDNet rules          | Diagram |
+|-----------|------------------------------------------------|----------------------|---------|
+| `+0`      | none                                           | `NONE`               | see     |
+| `+1`      | clockwise rotation                             | `ROTATE`             | see     |
+| `+2`      | clockwise rotation twice                       | `XFLIP YFLIP`        | see     |
+| `+3`      | clockwise rotation three times                 | `XFLIP YFLIP ROTATE` | see     |
+| `-0`      | vertical flip                                  | `XFLIP`              | see     |
+| `-1`      | vertical flip and anticlockwise rotation       | `YFLIP ROTATE`       | see     |
+| `-2`      | vertical flip and anticlockwise rotation twice | `YFLIP`              | see     |
+| `-3`      | vertical flip and anticlockwise rotation twice | `XFLIP ROTATE`       | see     |
