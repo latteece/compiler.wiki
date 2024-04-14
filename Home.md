@@ -2,15 +2,15 @@
 The newrules language is transpilable in DDNet rules language. It makes the rules easier to write and more powerful in particular thanks to macros and specific commands.
 
 A file in the newrules format follows this grammar:
-newrulefile -> macro* (":" tile)? rule+
-macro -> [documentation](https://github.com/lomination/ddnettools/wiki/Macros)
-tile -> [documentation](https://github.com/lomination/ddnettools/wiki/Objects#?)
-rule -> title command+
-title ->"[" *rule name* "]"
-command -> replace | shadow | comment
-replace -> [documentation](https://github.com/lomination/ddnettools/wiki/Replace)
-shadow -> [documentation](https://github.com/lomination/ddnettools/wiki/Shadow)
-comment -> [documentation](https://github.com/lomination/ddnettools/wiki/Comment)
+- `newrulefile` -> `macro`* (":" `tile`)? `rule`+
+- `macro` -> [documentation](https://github.com/lomination/ddnettools/wiki/Macros)
+- `tile` -> [documentation](https://github.com/lomination/ddnettools/wiki/Objects#?)
+- `rule` -> `title` `command`*
+- `title` ->"[" *`rule` `name`* "]"
+- `command` -> `replace` | `shadow` | `comment`
+- `replace` -> [documentation](https://github.com/lomination/ddnettools/wiki/Replace)
+- `shadow` -> [documentation](https://github.com/lomination/ddnettools/wiki/Shadow)
+- `comment` -> [documentation](https://github.com/lomination/ddnettools/wiki/Comment)
 
 The newrules format can be splited in 3 parts:
 - definition of the macros
