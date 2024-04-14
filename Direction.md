@@ -32,11 +32,11 @@ Then, you must add a number. This number will define the number of rotation
 
 | Direction | Corresponding transformations | DDNet rules | Diagram |
 |:---------:|:------------------------------|:------------|:-------:|
-| `+0` | none | `NONE` | <img src="https://github.com/lomination/ddnettools/assets/92266764/60acbd30-836e-4e48-84f0-eb2ea0c689e6" width="64"> |
-| `+1` | clockwise rotation | `ROTATE` | <img src="https://github.com/lomination/ddnettools/assets/92266764/b17ae830-f6ba-40ba-9cf2-f72718b34928" width="64"> |
-| `+2` | clockwise rotation twice | `XFLIP YFLIP` | <img src="https://github.com/lomination/ddnettools/assets/92266764/67eb32f2-1ea6-4461-b13f-1fcbea36c2c3" width="64"> |
-| `+3` | clockwise rotation three times | `XFLIP YFLIP ROTATE` | <img src="https://github.com/lomination/ddnettools/assets/92266764/814097aa-88fa-4976-a631-ff0e09fd9f06" width="64"> |
-| `-0` | vertical flip | `XFLIP` | <img src="https://github.com/lomination/ddnettools/assets/92266764/216407a7-1e11-4939-a4fe-2f65aabccd56" width="64"> |
-| `-1` | vertical flip and anticlockwise rotation | `YFLIP ROTATE` | <img src="https://github.com/lomination/ddnettools/assets/92266764/b8d5a070-dabe-4c75-936a-f81a11b04a0b" width="64"> |
-| `-2` | vertical flip and anticlockwise rotation twice | `YFLIP` | <img src="https://github.com/lomination/ddnettools/assets/92266764/6eacfa27-b038-4045-9bae-1de9e3b8e09e" width="64"> |
-| `-3` | vertical flip and anticlockwise rotation twice | `XFLIP ROTATE` | <img src="https://github.com/lomination/ddnettools/assets/92266764/4a587015-6fa4-4bb0-ac41-832af0b9d3b0" width="64"> |
+| `+0` | none | `NONE` | <img src="https://github.com/lomination/ddnettools/assets/92266764/60acbd30-836e-4e48-84f0-eb2ea0c689e6" width="128"> |
+| `+1` | clockwise rotation | `ROTATE` | <img src="https://github.com/lomination/ddnettools/assets/92266764/b17ae830-f6ba-40ba-9cf2-f72718b34928" width="128"> |
+| `+2` | clockwise rotation twice | `XFLIP YFLIP` | <img src="https://github.com/lomination/ddnettools/assets/92266764/67eb32f2-1ea6-4461-b13f-1fcbea36c2c3" width="128"> |
+| `+3` | clockwise rotation three times | `XFLIP YFLIP ROTATE` | <img src="https://github.com/lomination/ddnettools/assets/92266764/814097aa-88fa-4976-a631-ff0e09fd9f06" width="128"> |
+| `-0` | vertical flip | `XFLIP` | <img src="https://github.com/lomination/ddnettools/assets/92266764/216407a7-1e11-4939-a4fe-2f65aabccd56" width="128"> |
+| `-1` | vertical flip and anticlockwise rotation | `YFLIP ROTATE` | <img src="https://github.com/lomination/ddnettools/assets/92266764/b8d5a070-dabe-4c75-936a-f81a11b04a0b" width="128"> |
+| `-2` | vertical flip and anticlockwise rotation twice | `YFLIP` | <img src="https://github.com/lomination/ddnettools/assets/92266764/6eacfa27-b038-4045-9bae-1de9e3b8e09e" width="128"> |
+| `-3` | vertical flip and anticlockwise rotation twice | `XFLIP ROTATE` | <img src="https://github.com/lomination/ddnettools/assets/92266764/4a587015-6fa4-4bb0-ac41-832af0b9d3b0" width="128"> |
