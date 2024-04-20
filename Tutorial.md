@@ -23,9 +23,9 @@ Table of contents:
 
 ## Macros
 
-The Powerrule language introduces macros. I'll provide a summary of how to use them, but you can learn more about their detailed usage [here](https://github.com/lomination/ddnettools/wiki/Macros).
+The Powerrules language introduces macros. I'll provide a summary of how to use them, but you can learn more about their detailed usage [here](https://github.com/lomination/ddnettools/wiki/Macros).
 
-In computer programming, a macro is a rule or pattern that specifies how a certain input should be mapped to a replacement output. In our case, a macro can replace anything from a sequence of command to a single tile. They can make writting much more easier, clearer and faster. Although macros are optional, if you choose to use them you must define your macros **at the beginning** of your Powerrule file.
+In computer programming, a macro is a rule or pattern that specifies how a certain input should be mapped to a replacement output. In our case, a macro can replace anything from a sequence of command to a single tile. They can make writting much more easier, clearer and faster. Although macros are optional, if you choose to use them you must define your macros **at the beginning** of your Powerrules file.
 
 You can define a macro with the following syntax:
 
@@ -87,7 +87,7 @@ The statements must follow the **order** presented in the table above.
 
 #### Replace command
 
-The [replace command](https://github.com/lomination/ddnettools/wiki/Replace) is similar to the `Index` statement in DDNet rules, and is likely the most frequently used command in Powerrule.
+The [replace command](https://github.com/lomination/ddnettools/wiki/Replace) is similar to the `Index` statement in DDNet rules, and is likely the most frequently used command in Powerrules.
 
 | Statement | Required | Parameter | Explaination | Example |
 |:-|:-:|:-|:-|:-|
