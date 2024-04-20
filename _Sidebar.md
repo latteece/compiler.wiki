@@ -8,4 +8,3 @@
     - [Tile](https://github.com/lomination/ddnettools/wiki/Tile)
     - [Condition](https://github.com/lomination/ddnettools/wiki/Condition)
 - [Tutorial](https://github.com/lomination/ddnettools/wiki/Tutorial)
-- 
