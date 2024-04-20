@@ -1,34 +1,34 @@
-A Tile is described by a index and a direction.
+A tile is described by an [index](#index) and a [direction](#direction).
 
 ## Index
 
-Its index correspond to its position on the selected tileset. It is noted in [hexadecimal](https://en.wikipedia.org/wiki/Hexadecimal).
+The index of a tile corresponds to its position in the selected tileset. It is written in [hexadecimal](https://en.wikipedia.org/wiki/Hexadecimal).
 
-You can see the index of a tile as the index of its column and the index of its row on the tileset. For example, the index `2e` correspond to the tile at:
-- the third column, because we start counting **from zero** so `0` corresponds to first, `1` corresponds to second and `2` corresponds to third
-- the fifteenth line, because in hexadecimal, `e` correspond to `14` and the index `14` corresponds to the fifteen line.
+The index of a tile can be seen as its position, i.e. the index of its column follows the index of its row on the tileset. For example, the index `2e` corresponds to the tile at
+- the third column, because we start counting **from zero**, so `0` is the first, `1` the second and `2` the third
+- the fifteenth row, because in hexadecimal `e` corresponds to `14` and the index `14` corresponds to the fifteenth row
 
 ## Direction
 
-Direction allows you to specify the orientation a tile. It has to be specified right after the index of a tile in most cases. It can also be as is in [rotate statement](https://github.com/lomination/ddnettools/wiki/Command#rotate-statement).
+Direction allows you to specify the orientation of a tile. In most cases it must be specified immediately after the index of a tile. It can also be as in [rotate statement](https://github.com/lomination/ddnettools/wiki/Command#rotate-statement).
 
-In the general case, a direction consists of a sign (`+` or `-`) and a digit between `0` and `3` included. The operation of the direction on this form can be explained as follows.
+In the general case, a direction consists of a sign (`+` or `-`) and a number between `0` and `3`. The operation of the direction on this form can be explained as follows.
 
-A tile can be represented by a square, on which we draw an arrow from top-left corner to top-right corner. This is a tile with a default direction `+0`.
+A tile can be represented by a square on which we draw an arrow from the upper left corner to the upper right corner. This is a tile with a default direction of `+0`.
 
 ![dir plus zero](https://github.com/lomination/ddnettools/assets/92266764/60acbd30-836e-4e48-84f0-eb2ea0c689e6)
 
-When the sign is `-`, the arrow is reversed. This is a tile with a direction `-0`. It corresponds to vertical flip noted `XFLIP` in DDNet rules language.
+If the sign is `-`, the arrow is reversed. This is a tile with direction `-0`. It corresponds to a horizontal flip, marked `XFLIP` in the DDNet rules language.
 
 ![dir minus zero](https://github.com/lomination/ddnettools/assets/92266764/216407a7-1e11-4939-a4fe-2f65aabccd56)
 
 Note that `+0` and `-0` are **not the same**.
 
-Then, the digit define the number of rotation by 90 degrees
+The number then defines the number of 90 degree rotations
 - clockwise: if the sign preceding the number is `+`
-- anticlockwise: if the sing preceding the number is `-`
+- anticlockwise: if the sign in front of the number is `-`
 
-When no direction is specified after a tile, it is set by default to `+0`.
+If no direction is specified after a tile, it is set to `+0` by default.
 
 Here is a table of examples with more details.
 

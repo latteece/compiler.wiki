@@ -1,14 +1,14 @@
 ## Intro
 
-*Tip: if you are searching for rules for a specific tileset, make sure nobody done what you are looking for before!*
+*Tip: if you are searching for rules for a specific tileset, make sure nobody has done what you are looking for before!*
 
-In this tutorial, we will assume that you have experience of mapping with the DDNet client editor. It is recommanded to know what are tilesets and tile layers and how rules work in general.
+In this tutorial, we will assume that you have experience mapping with the DDNet client editor. It is recommanded to understand what are tilesets and tile layers and how rules work in general.
 
-Before starting, here are some remarks you should know about:
+Before starting, here are some important points you should know:
 - indexes of tiles are **always** written using [hexadecimal](https://en.wikipedia.org/wiki/Hexadecimal)
 - there are two types of comments, check out the [comment page](https://github.com/lomination/ddnettools/wiki/Comment#warning)
-- the language is case sensitive, I recomend not using upper case characters except eventually in comments or in the name of a [macro](https://github.com/lomination/ddnettools/wiki/Macro)
-- description of tile directions is different. See the [direction page](https://github.com/lomination/ddnettools/wiki/Dir) to learn more about it
+- the language is case-sensitive, I recomend avoiding uppercase characters except possibly in comments or in the name of a [macro](https://github.com/lomination/ddnettools/wiki/Macro)
+- description of tile directions directions differs. See the [direction page](https://github.com/lomination/ddnettools/wiki/Dir) to learn more about it
 
 Table of contents:
 - [Intro](#intro)
@@ -23,77 +23,82 @@ Table of contents:
 
 ## Macros
 
-The Powerrule language introduces macros. I'll give a summary of how to use them, bu you can learn more about their usage in details [here](https://github.com/lomination/ddnettools/wiki/Macros).
+The Powerrule language introduces macros. I'll provide a summary of how to use them, but you can learn more about their detailed usage [here](https://github.com/lomination/ddnettools/wiki/Macros).
 
-In computer programming, a macro is a rule or pattern that specifies how a certain input should be mapped to a replacement output. In our case, a macro can replace any object from a sequence of command to a single tile. They can make writting much more easier, clearer and faster. Macros are optional but if you choose to use them, you must define your macros **at the beginning** of your Powerrules file.
+In computer programming, a macro is a rule or pattern that specifies how a certain input should be mapped to a replacement output. In our case, a macro can replace anything from a sequence of command to a single tile. They can make writting much more easier, clearer and faster. Although macros are optional, if you choose to use them you must define your macros **at the beginning** of your Powerrule file.
 
 You can define a macro with the following syntax:
+
 ```
 def myFirstMacro =
 "# this macro adds a little comment to your rules"
 ```
-As you can see above, a macro can be defined using the keyword `def`. You have to give it a name that can contains letters but also underscores `_` and numbers as long as the name does not conatain space character. Then, to define its content, you should use `=`, eventually return to line, and write its content between double quotes `"`. Its content is the string with which its call will be replaced.
 
-In this example, you can call this macro in your rules, and also in the content of other macros, by writing `$myFirstMacro`. The dollar character is needed for the call to be remplaced. Here, `$myFirstMacro` will be replaced by `# this macro adds a little comment to your rules`.
+As demonstrated above, a macro can be defined using the keyword `def`. You must assign it a name that may include letters underscores (`_`) and numbers, provided the name does not contain spaces. To define its content, use `=`, possibly followed by a line break, and enclose within double quotes (`"`). The content is the string that will replace its call.
 
-Be aware of what will be replaced and where. For example, according to the rules of the [comment](https://github.com/lomination/ddnettools/wiki/Comment), you have to call this macro on a new line.
+In this example, you can invoke this macro in your rules, as well as within other macros, by writing `$myFirstMacro`. The dollar sign is required for the call to be replaced. Here, `$myFirstMacro` will be replaced by `# this macro adds a little comment to your rules`.
 
-Macros can also have parameters. You can add them in the definition of a macro after its name and between parentheses `(` and `)` as follows:
+Be mindful of what will be replaced and where. For instance, according to the rules of the [comment](https://github.com/lomination/ddnettools/wiki/Comment), you must invoke this macro on a new line.
+
+Macros can also have parameters. You can include them in the macro's definition by placing them after the macro's name and between parentheses (`(` and `)`) as follows:
+
 ```
 def mySecondMacro(p1,p2) = "<p1> and <p2>"
 ```
-The name of macro parameters can contain any character except new line characters and commas `,` because they are seperated with them. Therefore, if you use `p1, p2` as parameters, the first parameter will be named `p1` and the second <code>&nbsp;p2</code>.
 
-To call this macro, you can use `$mySecondMacro(funny,brave)`. This will be replaced by `funny and brave`.
+The name of macro parameters can include any character except newline characters and commas (`,`) as they are used to seperate them. Thus, if you use ` p1 , p2 ` as parameters, the first parameter will be named `p1` and the second `p2` without the leading and trailing spaces.
+
+To invoke this macro, you can use `$mySecondMacro(funny,brave)`. This will be replaced by `funny and brave`.
 
 ### Concrete examples
 
-More concretely, the macros can be used for different purpose:
-- `def resetWith(tile) = "replace with <tile> if 0 0 is full"` allows you to place a tile wherever there is a full tile. This is often used at the beginning of the rules
-- `def DefaultRule = "  if 0 0 is full"` allows you to ensure that a command will not place tile everywhere
+More specifically, the macros can be used for different purposes. For example,
+- `def resetWith(tile) = "replace with <tile> if 0 0 is full"` allows you to place a tile wherever there is a full tile. This is commonly used at the beginning of rules
+- `def DefaultRule = "  if 0 0 is full"` ensure that the command will not indiscriminately place tiles everywhere
 
 ## Rules
 
-Once you have (eventually) defined your macros, you can write the your rules. Just before starting, the commands that we will see often use a two-stage process. To do this, they need a default tile.
+Once you have defined your macros, you can begin writing your rules. The commands that we will discuss often involve a two-stage process requiring a default tile.
 
 ### Default tile
 
-The default tile is a tile that will be used for intermediate process by the commands of your rules. It will never (it should never) appear at the end of the execution of the command and therefore of the rule.
+The default tile is used for intermediate processing by the commands within your rules and should never appear at the end of command's execution.
 
-It is important to ensure that the default tile won't be used anywhere except for this purpose. By default it is set to `ff-3` (`255 XFLIP ROTATE`) because this tile is rarely used in tilesets. Please always ensure that it is not used by the tileset. If it is, set it between your macros (or the start of the file if there is none) and your rules, to an empty slot of the tileset.
+It is crucial to ensure that the default tile is not used for any purpose other than this. By default, it is to `ff-3` (`255 XFLIP ROTATE`) as this tile is seldom used in tilesets. Always verify that the tileset does not use it. If it does, assign it to a empty slot in the tileset, just before your rules.
 
-To set it, use a colon character `:` followed by the desired tile. For example, you can set it to index `a2` by simply using:
+To set it, use a colon character (`:`) followed by the desired tile. For example, you can assign it to index `a2` by simply writing:
+
 ```
 :a2
 ```
 
 ### Commands
 
-Rules work the same way that in DDNet rules. You sould give them a name using brackets `[` and `]`. Then, you can add [commands](https://github.com/lomination/ddnettools/wiki/Command). Commands are structured in statements as follows:
+Rules function similarly to those in DDNet rules. You sould name them using brackets (`[` and `]`). Then, you can add [commands](https://github.com/lomination/ddnettools/wiki/Command). Commands are structured in statements as follows:
 
 | Command | [With statement](https://github.com/lomination/ddnettools/wiki/Command#with-statement) | [If statement](https://github.com/lomination/ddnettools/wiki/Command#if-statement) | [Random statement](https://github.com/lomination/ddnettools/wiki/Command#random-statement) | [Rotate statement](https://github.com/lomination/ddnettools/wiki/Command#rotate-statement) | [Type statement](https://github.com/lomination/ddnettools/wiki/Command#type-statement) |
 |:-|:-:|:-:|:-:|:-:|:-:|
 | [`replace`](https://github.com/lomination/ddnettools/wiki/Replace) | <span style="color:green">Yes</span> | <span style="color:yellow">Opt</span> | <span style="color:yellow">Opt</span> | <span style="color:yellow">Opt</span> | <span style="color:red">No</span> |
 | [`shadow`](https://github.com/lomination/ddnettools/wiki/Replace) | <span style="color:green">Yes</span> | <span style="color:yellow">Opt</span> | <span style="color:red">No</span> | <span style="color:red">No</span> | <span style="color:yellow">Opt</span> |
 
-*[Comment](https://github.com/lomination/ddnettools/wiki/Comment) is not in the table because it is the only command not to be structured in statements.*
+*The [comment](https://github.com/lomination/ddnettools/wiki/Comment) is not included in the table because it is the only command that is not structured in statements.*
 
-The statements must be **in order**, the one in which they are in the table above.
+The statements must follow the **order** presented in the table above.
 
 #### Replace command
 
-The [replace command](https://github.com/lomination/ddnettools/wiki/Replace) is similar to the `Index` statement in DDNet rules. It is also the "main" and probably the most used command of Powerrules.
+The [replace command](https://github.com/lomination/ddnettools/wiki/Replace) is similar to the `Index` statement in DDNet rules, and is likely the most frequently used command in Powerrule.
 
 | Statement | Required | Parameter | Explaination | Example |
 |:-|:-:|:-|:-|:-|
-| [With statement](https://github.com/lomination/ddnettools/wiki/Command#with-statement) | <span style="color:green">Yes</span> | A non-empty sequence of [tile](https://github.com/lomination/ddnettools/wiki/Tile) | When one tile is given as parameter, the command will place this tile. When more are given, every time it will place a tile, it will choose a random tile among the given tiles and place it | `with 1+0` |
-| [If statement](https://github.com/lomination/ddnettools/wiki/Command#if-statement) | <span style="color:yellow">Opt</span> | A non-empty sequence of [condition](https://github.com/lomination/ddnettools/wiki/Condition) | The command will place the specified tile only if all of the conditions are met. By default, there is no condition required for the command to place tiles | `if 0 0 is full & 1 0 is empty` |
-| [Random statement](https://github.com/lomination/ddnettools/wiki/Command#random-statement) | <span style="color:yellow">Opt</span> | A probability (between `0` and `1`) or a percentage of chance (between `0` and `100`) followed by a percent character `%` | The probability of the command to place a tile. The default value is `100%`, meaning that the command always places tile when the given conditions are met | `random 25%` |
-| [Rotate statement](https://github.com/lomination/ddnettools/wiki/Command#rotate-statement) | <span style="color:yellow">Opt</span> | A non-empty sequence of [direction](https://github.com/lomination/ddnettools/wiki/Tile#direction) | When only one direction is given, the command will place the given tile rotated by this direction. Otherwise, it will place the given tile rotated by a random direction among the given directions. By default, contains only the default direction `+0` that corresponds to no transformation | `rotate +0 +1 +2 +3` |
+| [With statement](https://github.com/lomination/ddnettools/wiki/Command#with-statement) | <span style="color:green">Yes</span> | A non-empty sequence of [tile](https://github.com/lomination/ddnettools/wiki/Tile) | When one tile is specified as a parameter, the command will place this tile. If multiple tiles are provided, the command will randomly select from the given tiles each time it places a tile | `with 1+0` |
+| [If statement](https://github.com/lomination/ddnettools/wiki/Command#if-statement) | <span style="color:yellow">Opt</span> | A non-empty sequence of [condition](https://github.com/lomination/ddnettools/wiki/Condition) | The command will only place the specified tile if all conditions are met. By default, no conditions are required for the command to place tiles | `if 0 0 is full & 1 0 is empty` |
+| [Random statement](https://github.com/lomination/ddnettools/wiki/Command#random-statement) | <span style="color:yellow">Opt</span> | A probability (between `0` and `1`) or a percentage of chance (between `0` and `100`) followed by a percent character `%` | The probability of the command placing a tile is set by default at `100%`, meaning it will always place a tile when the conditions are met | `random 25%` |
+| [Rotate statement](https://github.com/lomination/ddnettools/wiki/Command#rotate-statement) | <span style="color:yellow">Opt</span> | A non-empty sequence of [direction](https://github.com/lomination/ddnettools/wiki/Tile#direction) | When a single direction is specified, the command will rotate the tile acordingly before placing it. If multiple directions are given, it will randomly select one for each placement. By default, the only direction is `+0` which indicates no rotation | `rotate +0 +1 +2 +3` |
 
-Be careful as **there is no default rule** (for those experienced with DDNet rules language). It means that if no condition is given, the replace command will place tiles on each of the tiles of your layer! This means `0 0 is full` will often be used as condition for the command to replace only tiles filled by the mapper in the editor.
+Be cautious as **there is no default rule** (for those familiar with DDNet rules language). Wihtout a specific condition, the replace command will indiscriminately place tiles across your layer! Therefore the condition `0 0 is full` is commonly used to ensure only tiles filled by the mapper are replaced.
 
-Note that multiple tiles in the with statement can give the same result as multiple dirs in the rotate statement. I recommand to use the rotate statement rather than the with statement in this case. For example, the following two options are equal:
+Note that specifying multiple tiles in the with statement can achieve the same effect as multiple directions in the rotate statement. In such cases, I recommand using the rotate statement instead. For instance, the following two options yield the same result:
 - `with 1+0 1+1` and no rotate statement (or `rotate +0` which is the default value)
 - `with 1+0` and `rotate +0 +1`
 
@@ -105,17 +110,17 @@ Some examples:
 | <pre>replace<br>  with 1<br>  if 0 0 is full</pre> | <pre>Index 1 NONE</pre> | Place the tile `1+0` wherever there is a full tile |
 | <pre>replace<br>  with 1 2 3<br>if 0 0 is full &<br>    0 0 isnot 4 \| 5</pre> | ... | ... |
 
-Note that interior corners may not render in the editor when the rule is applied because of a bug in the DDNet client. An issue has been opened [here](https://github.com/ddnet/ddnet/issues/8134).
+Note that due to a bug in the DDNet client, inside corners may not be rendered in the editor when the rule is applied. An issue has been opened [here](https://github.com/ddnet/ddnet/issues/8134).
 
 #### Shadow command
 
-The [shadow command](https://github.com/lomination/ddnettools/wiki/Shadow) can be used for more specific cases. It can be used to make freeze-like or grass-like shapes by specifying the indexes of the different tiles used in those shapes.
+The [shadow command](https://github.com/lomination/ddnettools/wiki/Shadow) is suited for more specific scenarios. It can create freeze-like or grass-like shapes by specifying the indices of the various tiles used in these shapes.
 
 | Statement | Required | Parameter | Explaination | Example |
 |:-|:-:|:-|:-|:-|
-| [With statement](https://github.com/lomination/ddnettools/wiki/Command#with-statement) | <span style="color:green">Yes</span> | A non-empty sequence of [tile](https://github.com/lomination/ddnettools/wiki/Tile) | The tiles that correspond to specefic positions in freeze-like or grass-like shapes | `with 1+0` |
-| [If statement](https://github.com/lomination/ddnettools/wiki/Command#if-statement) | <span style="color:yellow">Opt</span> | A non-empty sequence of [condition](https://github.com/lomination/ddnettools/wiki/Condition) | The command will place tiles only if all of the conditions are met. By default, there is no condition required for the command to place tiles | `if 0 0 is full & 1 0 isnot 8` |
-| [Type statement](https://github.com/lomination/ddnettools/wiki/Command#type-statement) | <span style="color:yellow">Opt</span> | A shadow type under the form: `+` or `-`, `e`, `+` or `-` and `i` | Determines if extern (`e`) or intern (`i`) corners are wanted (`+`) or not (`-`). By default, the command only places basic tiles and not intern or extern corners. | `type -e+i` |
+| [With statement](https://github.com/lomination/ddnettools/wiki/Command#with-statement) | <span style="color:green">Yes</span> | A non-empty sequence of [tile](https://github.com/lomination/ddnettools/wiki/Tile) | The tiles that correspond to particular positions in freeze-like or grass-like shapes | `with 1+0` |
+| [If statement](https://github.com/lomination/ddnettools/wiki/Command#if-statement) | <span style="color:yellow">Opt</span> | A non-empty sequence of [condition](https://github.com/lomination/ddnettools/wiki/Condition) | The command will only place tiles if all conditions are met. By default, no conditions are required for the command to place tiles | `if 0 0 is full & 1 0 isnot 8` |
+| [Type statement](https://github.com/lomination/ddnettools/wiki/Command#type-statement) | <span style="color:yellow">Opt</span> | A shadow type under the form: `+` or `-`, `e`, `+` or `-` and `i` | This determines whether external (`e`) or internal (`i`) corners are desired (`+`) or not (`-`). By default, the command places only basic tiles excluding internal or external corners. | `type -e+i` |
 
 Tiles in the with statement must follow the order of this table. This order depends on the type of the shadow, for example, `e1`, `e2` and `e3` can be skipped if the type statement is set to `-e+i`. There are examples of the two main situations of the usage of the shadow command in the table.
 
@@ -163,7 +168,7 @@ shadow
 
 #### Comment (command)
 
-The [comment](https://github.com/lomination/ddnettools/wiki/Shadow) is considered as a command but is not structured in statements as other commands. The rules that the comment must follow are simple:
+The [comment](https://github.com/lomination/ddnettools/wiki/Shadow) is treated as a command but is not structured in statements like other commands. The rules it must follow are simple:
 - rule 1: it must start at the beginning of a line
 - rule 2: it must be inside a rule
 - rule 3: it must not be inside another command
