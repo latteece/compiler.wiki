@@ -4,9 +4,9 @@ A tile is described by an [index](#index) and a [direction](#direction).
 
 The index of a tile corresponds to its position in the selected tileset. It is written in [hexadecimal](https://en.wikipedia.org/wiki/Hexadecimal).
 
-The index of a tile can be seen as its position, i.e. the index of its column follows the index of its row on the tileset. For example, the index `34` corresponds to the tile at
-- the fourth column, because we start counting **from zero**, so `0` is the first, `1` the second and `2` the third and `3` the fourth
-- the fifth row, because `4` corresponds to the fifth row
+The index of a tile can be seen as its position, i.e. the index of its row follows the index of its row on the tileset. For example, the index `34` corresponds to the tile at
+- the fourth row, because we start counting **from zero**, so `0` is the first, `1` the second and `2` the third and `3` the fourth
+- the fifth column, because `4` corresponds to the fifth column
 
 ![annotated grass main 0.7](https://github.com/lomination/Powerrules/assets/92266764/6204d9a5-9406-441c-9aaf-743fa513aa1e)
 
