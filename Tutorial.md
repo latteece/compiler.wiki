@@ -4,25 +4,25 @@
 
 In this tutorial, we are going to look at all the features that the Powerrules language provides and how they can help us to write rules faster and easier. For instance, using the tileset `grass_main_0.7.png` (among the default tilesets included in the game files) which looks like this:
 
-<img src="https://github.com/lomination/ddnettools/assets/92266764/89f25b4c-51d8-4e18-997f-4d204391351e" width=600>
+<img src="https://github.com/lomination/Powerrules/assets/92266764/89f25b4c-51d8-4e18-997f-4d204391351e" width=600>
 
 You can, thanks to rules, automaticaly change this:
 
-<img src="https://github.com/lomination/ddnettools/assets/92266764/3df43108-cd8e-45e1-a8e9-69359b9a97ea" width=600>
+<img src="https://github.com/lomination/Powerrules/assets/92266764/3df43108-cd8e-45e1-a8e9-69359b9a97ea" width=600>
 
 Into this:
 
-<img src="https://github.com/lomination/ddnettools/assets/92266764/59b452ff-d511-469e-96c8-aa53b9dead66" width=600>
+<img src="https://github.com/lomination/Powerrules/assets/92266764/59b452ff-d511-469e-96c8-aa53b9dead66" width=600>
 
 ## Example
 
 We will now try to make an autorule file for the tileset `grass_main_0.7.png` (by default included in the DDNet client) which looks like this:
 
-![grass_main_0.7.png](https://github.com/lomination/ddnettools/assets/92266764/89f25b4c-51d8-4e18-997f-4d204391351e)
+![grass_main_0.7.png](https://github.com/lomination/Powerrules/assets/92266764/89f25b4c-51d8-4e18-997f-4d204391351e)
 
 This annoted version will help us to see better the various tiles of this tileset. You can also take a screenshot while displaying the tileset you are using in the DDNet client's editor with info enabled in hex mode (Settings > Info > Hex).
 
-![annotated_grass_main 0 7](https://github.com/lomination/ddnettools/assets/92266764/6204d9a5-9406-441c-9aaf-743fa513aa1e)
+![annotated_grass_main 0 7](https://github.com/lomination/Powerrules/assets/92266764/6204d9a5-9406-441c-9aaf-743fa513aa1e)
 
 First, we might want to make different rules such as:
 - [`Dirt`](#dirt) that will place ground on every border and random bones inside
