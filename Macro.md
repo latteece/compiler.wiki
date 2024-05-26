@@ -1,46 +1,42 @@
-You can use macros to speed up writing by avoiding writing the same command multiple times. A macro can have parameters that are replaced by their values when the macro is called.
+In computer programming, a macro is a rule or pattern that specifies how a certain input should be mapped to a replacement output. In our case, a macro can replace anything, from a sequence of command to a single tile. Well used, they can make writting rules much more easier, clearer and faster. A macro can have parameters that are replaced by their values when the macro is called.
 
 ## Definition
 
-Macros must be defined at the beginning of the file. As soon as the parser finds no more macro definitions, it will kill itself and no more definitions will be parsed. Note that you cannot use comments between your macros, because the parser will consider them as the end of the macro definitions.
+Macros are optional, but if you choose to use them, you must define them **at the beginning** of your Powerrules file. They must be before all your rules, and before your [default tile](Default_tile) if you specified one. As soon as the parser finds no more macro definitions, it will start to parse the rules and no more macro definitions will be parsed. Note that you cannot use [comments](Comment)([command](Commands)) between your macros, because the parser will consider them as the end of the macro definitions.
 
-You can define macros using the following syntax:
+A macro can be defined using the keyword `def`. You must assign it a name that may include letters, underscores (`_`) and numbers, but should not contain spaces. To define its content, use an equal character `=`, (possibly followed by a line break), and enclose it within double quotes (`"`). The content is the string that will replace its call.
 
 ```
 def name = "content"
 ```
 
-This code creates a new macro called `name` and replaces its call with the string `content`. If you want your macro to have parameters, you can add them in parentheses after the name of the macro and use them in the content of the macro using the `<` and `>` symbols:
+For instance, the code above creates a new macro called `name` that will replace its call with the string `content`. If you want your macro to have parameters, you can add them in parentheses after the name of the macro and use them in the content of the macro using the `<` and `>` symbols:
 
 ```
-def addComments(line 1,line 2) =
+def add_2_comments(line 1, line 2) =
 "# <line 1>
 # <line 2>"
 ```
 
-The code above creates a new macro called `addComments`. When called, this macro will replace its call with the 2 lines of comments as shown in the definition. `<line 1>` and `<line 2>` will be replaced with the given values.
+The code above creates a new macro called `add_2_comments`. When called, this macro will replace its call with the 2 lines of comments as shown in the definition. `<line 1>` and `<line 2>` will be replaced with the given values. For instance:
 
 **Note** that:
-- using empty parentheses creates a parameter named with an empty string. So `def a = "..."` (-> 0 parameter) is not the same as `def a() = "..."` (-> 1 parameter). In the latter case, the parameter can be used in the macro content with `<>`.
+- using empty parentheses creates a parameter named with an empty string. So `def a = "..."` (-> 0 parameter) is not the same as `def a() = "..."` (-> 1 parameter). (In the latter case, the parameter can be used in the macro content with `<>`.)
 - parameters are seperated only by commas `,` therefore the names of the parameters cannot contain commas
-- `def a(p1, p2) = ...` will create a new macro with 2 parameters named `p1` and `p2` (excluding the space)
+- parameters' name are timmed: the leading and trailing spaces are removed. For instance `def a(p1, p2) = ...` will create a new macro with 2 parameters named `p1` and `p2` (excluding the space)
 - macros have to be defined in order. Calling another macro defined later in the content of a macro, will not work.
 
 ## Call
 
-To invoke a macro, type a dollar sign (`$`) followed by the name of the macro.
+To invoke a macro, type a dollar sign (`$`) followed by the name of the macro: `$name`. If the macro has parameters, you must give the right number of it between parentheses right after the macro's name: `$add_2_comments(first line,second line)`.
+
+For instance:
 
 ```
-$myMacro
+$add_2_comments(this is a comment,and this is another one)
 ```
 
-This will be replaced by the content of the `myMacro` macro. It works the same way with parameters:
-
-```
-$addComments(this is a comment,and this is another one)
-```
-
-According to the definition above, this will result in:
+will be replaced by the content of the `add_2_comments` macro as follows:
 
 ```
 # this is a comment
@@ -56,14 +52,18 @@ def reset(tile) =
 "replace
   with <tile>
   if 0 0 is full"
+```
 
-[rule 1+0]
+Then you can use it at the beginning of your rules:
+
+```
+[My first rule]
 
 $reset(1)
 ...
 
-[rule 2]
+[My second Rule]
 
-$reset(1+2)
+$reset(6)
 ...
 ```

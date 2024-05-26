@@ -1,3 +1,5 @@
 <p align=center>
-    <a href="https://github.com/lomination/ddnettools/wiki/Home">Back to home page</a>
+    <a href="#">Back to top of page</a>
+    <br>
+    <a href="Home">Back to home page</a>
 </p>
