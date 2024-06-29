@@ -52,16 +52,19 @@ The `with` statement is used to specify one or more [tiles](Tile) placed by a co
 
 ```
 <command>
+    ...
     with <tile>
 ```
 
 ```
 <command>
+    ...
     with <tile> <tile> <tile>
 ```
 
 ```
 <command>
+    ...
     with
         <tile> <tile>
 ```
@@ -74,6 +77,7 @@ For instance:
 
 ```
 <command>
+    ...
     apply
         <char> <char> <char>
         <char> <char> <char>
@@ -87,6 +91,7 @@ For instance:
 
 ```
 <command>
+    ...
     on
         <char> <char> <char>
         <char> <char> <char>
@@ -100,6 +105,7 @@ It must follow the following syntax:
 
 ```
 <command>
+    ...
     using
         <char> -> <tile or tile matcher>
         <char> -> <tile or tile matcher>
@@ -114,6 +120,7 @@ It follows this simple syntax:
 
 ```
 <command>
+    ...
     neutral <tile>
 ```
 
@@ -125,11 +132,13 @@ Here are some examples of its syntax:
 
 ```
 <command>
+    ...
     if <condition>
 ```
 
 ```
 <command>
+    ...
     when
         <condition> &
         <condition>
@@ -141,11 +150,13 @@ The `random` statement allow you to specify the chance that the command has, to 
 
 ```
 <command>
+    ...
     random 50%
 ```
 
 ```
 <command>
+    ...
     random 0.5
 ```
 
@@ -159,11 +170,13 @@ The rotations can be seperated by spaces but it is optional:
 
 ```
 <command>
+    ...
     rotate <direction><direction><direction>
 ```
 
 ```
 <command>
+    ...
     rotate
         <direction> <direction> <direction>
 ```
@@ -174,10 +187,12 @@ The `mode` statement is used to specify the [mode](Mode) of a [shadow](Shadow) c
 
 ```
 <command>
+    ...
     mode soft
 ```
 
 ```
 <command>
+    ...
     mode normal
 ```
