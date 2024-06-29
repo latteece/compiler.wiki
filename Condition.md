@@ -34,7 +34,7 @@ You can use multiple conditions by separating them with an ampersand character `
 
 ## Position
 
-The position is actually a relative position. The command will be executed on each tile in the grid of the tile layer from where the given position met the operator and the matcher. There are two ways to write a position.
+The position is actually a relative position. The command will be executed on each tile in the grid of the tile layer from where the given position met the operator and the matcher. There are three ways to write a position.
 
 ### Coordinates
 
@@ -48,11 +48,15 @@ The second way is by giving a sequence of cardinal points to go from the origina
 
 The position zero (x=0, y=0) can be given by writing either `o` or nothing ` `.
 
-*It must match the regex `[nsew]+|o|there` (Java): either a sequence of letters among `n`, `s`, `e` and `w` or the letter `o`.*
+*It must match the regex `[nsew]+` (Java): either a sequence of letters among `n`, `s`, `e` and `w`.*
 
 Two opposite cardinal points (north and south, or east and west), cannot be given in the same position. They would cancel each other out and moreover, they would make the code less clear.
 
 Note that there is multiple ways using this method to write the same position (for example `ne` and `en` are the same: `1 -1`).
+
+### Current position
+
+The third way is only available for the current/default position which is `0 0`. You can specify this position by writting `o` or `there`.
 
 ### Examples
 
@@ -62,18 +66,18 @@ The red square in the center of the following diagram is considered the original
 
 Here are some examples of the usage of both methods.
 
-| Square         | Coordinates |   Cardinal points    |
-| :------------- | :---------: | :------------------: |
-| Red            |    `0 0`    |    `o` or `there`    |
-| Green          |   `2 -2`    | `nnee` or `nene` ... |
-| Blue           |   `-2 1`    |  `sww` or `wws` ...  |
-| Purple         |   `-1 -1`   |     `nw` or `wn`     |
-| Hatched red    |    `1 2`    |  `sse` or `ess` ...  |
-| Hatched green  |   `0 -1`    |         `n`          |
-| Hatched blue   |    `0 1`    |         `s`          |
-| Hatched purple |    `2 0`    |         `ee`         |
+| Square         |            Position            |
+| :------------- | :----------------------------: |
+| Red            |    `0 0` or `o` or `there`     |
+| Green          | `2 -2` or `nnee` or `nene` ... |
+| Blue           |  `-2 1` or `sww` or `wws` ...  |
+| Purple         |    `-1 -1` or `nw` or `wn`     |
+| Hatched red    |  `1 2` or `sse` or `ess` ...   |
+| Hatched green  |         `0 -1` or `n`          |
+| Hatched blue   |          `0 1` or `s`          |
+| Hatched purple |         `2 0` or `ee`          |
 
-"..." -> not exhaustive.
+*"..." -> not exhaustive.*
 
 ## Operator
 
