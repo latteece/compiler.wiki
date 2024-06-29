@@ -1,0 +1,21 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 159.9968064469955 163.14280209748964" width="159.9968064469955" height="163.14280209748964" filter="invert(93%) hue-rotate(180deg)">
+  <!-- svg-source:excalidraw -->
+  
+  <defs>
+    <style class="style-fonts">
+      @font-face {
+        font-family: "Virgil";
+        src: url("https://excalidraw.com/Virgil.woff2");
+      }
+      @font-face {
+        font-family: "Cascadia";
+        src: url("https://excalidraw.com/Cascadia.woff2");
+      }
+      @font-face {
+        font-family: "Assistant";
+        src: url("https://excalidraw.com/Assistant-Regular.woff2");
+      }
+    </style>
+    
+  </defs>
+  <g stroke-linecap="round" transform="translate(10 10) rotate(0 69.99840322349775 71.57140104874482)"><path d="M0 0 C41.73 -2.93, 79.84 -0.3, 140 0 M140 0 C140.99 46.27, 142.02 94.46, 140 143.14 M140 143.14 C94.77 142.8, 50.96 143.15, 0 143.14 M0 143.14 C-2.29 87.38, -1.4 31.68, 0 0" stroke="#1e1e1e" stroke-width="2.5" fill="none" stroke-dasharray="1.5 8"></path></g><g stroke-linecap="round"><g transform="translate(17.864989126235855 21.535317385145646) rotate(0 60.03608366359913 0.26216630420785236)"><path d="M0 0 C24.13 0.37, 49.81 1.38, 120.07 0.52 M0 0 C29.18 -0.76, 58.08 -0.97, 120.07 0.52" stroke="#2f9e44" stroke-width="4" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(18.91365434306715 21.535317385145646) rotate(0 -0.5243326084156479 59.77391735939128)"><path d="M0 0 C0.45 26.71, 0.64 55.61, -1.05 119.55 M0 0 C-0.37 25.19, -1.82 49.28, -1.05 119.55" stroke="#2f9e44" stroke-width="4" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(17.340656517820094 141.6074847123439) rotate(0 60.560416272014834 -0.26216630420785236)"><path d="M0 0 C44.88 -2.62, 91.43 -1.11, 121.12 -0.52 M0 0 C24.68 0.51, 50.46 1.32, 121.12 -0.52" stroke="#2f9e44" stroke-width="4" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(138.46148906184976 141.0831521039282) rotate(0 0 -58.987418446767705)"><path d="M0 0 C0.63 -42.18, 0.54 -84.86, 0 -117.97 M0 0 C-0.03 -40.87, -0.37 -81.72, 0 -117.97" stroke="#2f9e44" stroke-width="4" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(78.16323909404286 83.40656517819974) rotate(0 -0.5243326084158184 -0.2621663042078666)"><path d="M0 0 C-0.25 -0.12, -0.52 -0.24, -1.05 -0.52 M0 0 C-0.31 -0.15, -0.63 -0.34, -1.05 -0.52" stroke="#e03131" stroke-width="4" fill="none"></path></g></g><mask></mask></svg>

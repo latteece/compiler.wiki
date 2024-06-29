@@ -8,14 +8,14 @@ The comment must follow a few rules to be valid (and not generate an error). The
 
 | Example                                                                                   |                Rule 1                |                Rule 2                |                Rule 3                |                Rule 4                |
 | :---------------------------------------------------------------------------------------- | :----------------------------------: | :----------------------------------: | :----------------------------------: | :----------------------------------: |
-| <pre>[rule]<br># reset with basic tile<br>replace<br>  with 1<br>  if 0 0 is full</pre>   | <span style="color:green">Yes</span> | <span style="color:green">Yes</span> | <span style="color:green">Yes</span> | <span style="color:green">Yes</span> |
-| <pre>[rule]<br>replace # reset with basic tile<br>  with 1<br>  if 0 0 is full</pre>      |  <span style="color:red">No</span>   | <span style="color:green">Yes</span> | <span style="color:green">Yes</span> | <span style="color:green">Yes</span> |
-| <pre># reset with basic tile<br>[rule]<br>replace<br>  with 1<br>  if 0 0 is full</pre>   | <span style="color:green">Yes</span> |  <span style="color:red">No</span>   | <span style="color:green">Yes</span> | <span style="color:green">Yes</span> |
-| <pre>[rule]<br>replace<br># reset with basic tile<br>  with 1<br>  if 0 0 is full</pre>   | <span style="color:green">Yes</span> | <span style="color:green">Yes</span> |  <span style="color:red">No</span>   | <span style="color:green">Yes</span> |
-| <pre>[rule]<br>  # reset with basic tile<br>replace<br>  with 1<br>  if 0 0 is full</pre> | <span style="color:green">Yes</span> | <span style="color:green">Yes</span> | <span style="color:green">Yes</span> |  <span style="color:red">No</span>   |
+| <pre>[rule]<br># reset with basic tile<br>replace<br>  with 1<br>  if 0 0 is full</pre>   | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> |
+| <pre>[rule]<br>replace # reset with basic tile<br>  with 1<br>  if 0 0 is full</pre>      |  &#10060; <span style="color:red">No</span>   | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> |
+| <pre># reset with basic tile<br>[rule]<br>replace<br>  with 1<br>  if 0 0 is full</pre>   | &#128994; <span style="color:green">Yes</span> |  &#10060; <span style="color:red">No</span>   | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> |
+| <pre>[rule]<br>replace<br># reset with basic tile<br>  with 1<br>  if 0 0 is full</pre>   | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> |  &#10060; <span style="color:red">No</span>   | &#128994; <span style="color:green">Yes</span> |
+| <pre>[rule]<br>  # reset with basic tile<br>replace<br>  with 1<br>  if 0 0 is full</pre> | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> |  &#10060; <span style="color:red">No</span>   |
 
 ## Warning
 
 The Powerrules language also has a comment. This comment should not be confused with the "comment command". It will not be rendered in the generated DDNet rules files.
 
-It is noted with a double slash `//` (and lasts until a new line character is found), or between `/*` and `*/` (and can include new line characters). This one can be used anywhere in the file. You can use it to describe what you are doing, give information about tiles...
+It is noted with a double slash `//` (and lasts until a new line character is found), or between `/*` and `*/` (and can include newline characters). This one can be used anywhere in the file. You can use it to describe what you are doing, give information about macros, commands...

@@ -50,8 +50,8 @@ You can use macros to avoid writing the same thing multiple times. For example, 
 ```
 def reset(tile) =
 "replace
-  with <tile>
-  if 0 0 is full"
+    with <tile>
+    if 0 0 is full"
 ```
 
 Then you can use it at the beginning of your rules:

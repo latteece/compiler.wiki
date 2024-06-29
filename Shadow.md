@@ -2,58 +2,103 @@ The shadow command allows you to easilly create freeze-like or grass-like shapes
 
 ## Statements
 
-| Statement                                  |               Required                | Parameter                                                                 | Explaination                                                                                                                                                                            | Example                        |
-| :----------------------------------------- | :-----------------------------------: | :------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------- |
-| [`with` statement](Command#with-statement) | <span style="color:green">Yes</span>  | A non-empty sequence of [tile](Tile)                                      | The tiles that correspond to particular positions in freeze-like or grass-like shapes                                                                                                   | `with 1+0`                     |
-| [`if` statement](Command#if-statement)     | <span style="color:yellow">Opt</span> | A non-empty sequence of [condition](Condition)                            | The command will only place tiles if all conditions are met. By default, no conditions are required for the command to place tiles                                                      | `if 0 0 is full & 1 0 isnot 8` |
-| [`type` statement](Command#type-statement) | <span style="color:yellow">Opt</span> | A shadow [type](Type) under the form: `+` or `-`, `e`, `+` or `-` and `i` | This determines wether external (`e`) or internal (`i`) corners are desired (`+`) or not (`-`). By default, the command places only basic tiles excluding internal or external corners. | `type -e+i`                    |
+| Statement                                                   |                    Required                     | Parameter                                      | Explaination                                                                                                                                             | Example                        |
+| :---------------------------------------------------------- | :---------------------------------------------: | :--------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------- |
+| [`with` statement](Commands#with-statement)                 | &#128994; <span style="color:green">Yes</span>  | A non-empty sequence of [tile](Tile)           | The tiles that correspond to particular positions in freeze-like or grass-like shapes                                                                    | `with 1+0`                     |
+| [`withexternal` statement](Commands#withexternal-statement) | &#129000; <span style="color:yellow">Opt</span> | A non-empty sequence of [tile](Tile)           | The tiles that correspond to particular positions in freeze-like or grass-like shapes                                                                    | `withexternal 1+0`             |
+| [`withinternal` statement](Commands#withinternal-statement) | &#129000; <span style="color:yellow">Opt</span> | A non-empty sequence of [tile](Tile)           | The tiles that correspond to particular positions in freeze-like or grass-like shapes                                                                    | `withinternal 1+0`             |
+| [`if` statement](Commands#if-statement)                     | &#129000; <span style="color:yellow">Opt</span> | A non-empty sequence of [condition](Condition) | The command will only place tiles if all conditions are met. By default, no conditions are required for the command to place tiles                       | `if 0 0 is full & 1 0 isnot 8` |
+| [`mode` statement](Commands#mode-statement)                 | &#129000; <span style="color:yellow">Opt</span> | A shadow [mode](Mode)                          | This determines whether smoother external corners should be placed (`soft`) or not (`normal`). By default, is is set to `normal` so they are not placed. | `mode soft`                    |
 
-Tiles in the `with` statement must follow the order of the following table. This order depends on the type of the shadow, for example, `e1`, `e2` and `e3` must be skipped if the type statement is set to `-e+i`. The table also shows examples of the two main situations of the usage of the shadow command (a grass main tileset: `grass_main_0.7.png`, and a freeze tileset: `amazing_freeze.png`).
+The default `d` tiles in the `with` statement, the external `e` tiles in the `withexternal` statement and the internal `i` tiles in the `withinternal` statement must follow the order of the following table. This order may depend on the mode of the shadow. For example, `e3` adn `e5` must be skipped when the mode statement is set to `soft`. The table also shows examples of the two main situations of the usage of the shadow command (a grass main tileset: `grass_main_0.7.png`, and a freeze tileset: `amazing_freeze.png`).
 
-| Type     |  N°   | Code  | Description                                                                                           |                                                        Diagram                                                        |                                                   Grassmain image                                                    | Grassmain tile |                                                     Freeze image                                                     | Freeze tile | Placed rotations                        |
-| :------- | :---: | :---: | :---------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------: | :------------: | :------------------------------------------------------------------------------------------------------------------: | :---------: | :-------------------------------------- |
-| Default  |   1   | `d1`  | A full tile with no borders (square)                                                                  | <img src="https://github.com/lomination/Powerrules/assets/92266764/c481a065-85dd-4762-9edb-cdb13af3c2c9" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/beb87875-d12f-49aa-9194-2dfb7ce8c55e" width="60"> |     `1+0`      | <img src="https://github.com/lomination/Powerrules/assets/92266764/a910a8a5-be77-48d8-9665-56450baf9b81" width="60"> |    `1+0`    | `+0`                                    |
-| Default  |   2   | `d2`  | A full tile with a border on the nothern side (T)                                                     | <img src="https://github.com/lomination/Powerrules/assets/92266764/dd997dfb-9b41-43ed-bf0f-02563bf4c5f1" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/e96c9980-1e53-4c35-a3af-bcd9f9348005" width="60"> |     `14+1`     | <img src="https://github.com/lomination/Powerrules/assets/92266764/a910a8a5-be77-48d8-9665-56450baf9b81" width="60"> |    `1+0`    | `+0` `+1` `+2` `+3`                     |
-| Default  |   3   | `d3`  | A full tile with borders on the northern and western sides (angle)                                    | <img src="https://github.com/lomination/Powerrules/assets/92266764/ede3b872-d2f8-4012-adf5-680102d26ee2" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/f4580e76-e549-4fb3-ba37-cd1b6f54fb40" width="60"> |     `24+1`     | <img src="https://github.com/lomination/Powerrules/assets/92266764/2b9882cd-5a93-4d44-a8b1-e046184a0cc3" width="60"> |   `20+0`    | `+0` `+1`                               |
-| Default  |   4   | `d4`  | A full tile with borders on the eastern and western sides (pipe)                                      | <img src="https://github.com/lomination/Powerrules/assets/92266764/a61996a9-a743-4e77-aef3-ef1427aa12ca" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/991be2a9-a721-4b01-b52f-0af46856a6f4" width="60"> |     `75+1`     | <img src="https://github.com/lomination/Powerrules/assets/92266764/a910a8a5-be77-48d8-9665-56450baf9b81" width="60"> |    `1+0`    | `+0` `+1` `+2` `+3`                     |
-| Default  |   5   | `d5`  | A full tile with borders on the northern, eastern and western sides (end)                             | <img src="https://github.com/lomination/Powerrules/assets/92266764/45e3a43e-b71e-415c-919b-746ed59a3a10" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/ca977297-1d0d-4cdb-8534-4588f5f01c07" width="60"> |     `76+2`     | <img src="https://github.com/lomination/Powerrules/assets/92266764/638b64fc-0251-4937-ad17-d319d65be170" width="60"> |   `30+0`    | `+0` `+1` `+2` `+3`                     |
-| Default  |   6   | `d6`  | A full tile with borders on each of the sides (ball)                                                  | <img src="https://github.com/lomination/Powerrules/assets/92266764/d5671f5c-6144-487c-8d84-50140b4f5655" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/3e429783-6f56-404d-b623-fdaef57cc5fb" width="60"> |      `52`      | <img src="https://github.com/lomination/Powerrules/assets/92266764/bf8a1671-a0a3-43d0-bee0-44445ec83ab2" width="60"> |   `50+0`    | `+0`                                    |
-| Iterior  |   1   | `e1`  | An empty tile with one filled extern corner on the north-west corner                                  | <img src="https://github.com/lomination/Powerrules/assets/92266764/71e78c16-1efd-4d9f-aef5-940b71936302" width="100"> |                                                                                                                      |      None      | <img src="https://github.com/lomination/Powerrules/assets/92266764/74a83350-0d31-42cc-ba5b-f6cc63e26913" width="60"> |   `21+0`    | `+0` `+1` `+2` `+3`                     |
-| Iterior  |   2   | `e2`  | An empty tile with two filled extern corners on the north-east and north-west corners                 | <img src="https://github.com/lomination/Powerrules/assets/92266764/f2de995c-526d-4910-9cd6-3e3495206dbb" width="100"> |                                                                                                                      |      None      | <img src="https://github.com/lomination/Powerrules/assets/92266764/2c1df88a-a6ca-4a80-b2c4-13024f452aac" width="60"> |   `31+0`    | `+0` `+1` `+2` `+3`                     |
-| Iterior  |   3   | `e3`  | An empty tile with four filled extern corners on each of the corners                                  | <img src="https://github.com/lomination/Powerrules/assets/92266764/0402fa82-3cf7-4765-98a4-d6e184fcb5bb" width="100"> |                                                                                                                      |      None      | <img src="https://github.com/lomination/Powerrules/assets/92266764/3c680942-7b04-469a-9271-31a9e464243c" width="60"> |   `51+0`    | `+0`                                    |
-| Exterior |   1   | `i1`  | `d1` (square) with one unfilled intern corner on the north-west corner                                | <img src="https://github.com/lomination/Powerrules/assets/92266764/36e3c70b-b40f-4b4f-b3fc-14ff50e3fd69" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/58d654f7-e253-4d4b-af8e-8fb455c1f1ec" width="60"> |     `35+2`     |                                                                                                                      |    None     | `+0` `+1` `+2` `+3`                     |
-| Exterior |   2   | `i2`  | `d1` (square) with two unfilled intern corners on the north-west and north-east corners               | <img src="https://github.com/lomination/Powerrules/assets/92266764/6cbbaf97-0ea6-4e2a-9ba2-13eccb1db28b" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/4547c1b7-1e53-417f-ac3e-7f682fdc3aef" width="60"> |     `85+2`     |                                                                                                                      |    None     | `+0` `+1` `+2` `+3`                     |
-| Exterior |   3   | `i3`  | `d1` (square) with two unfilled intern corners on the north-west and south-east corners               | <img src="https://github.com/lomination/Powerrules/assets/92266764/59c9409e-36e2-400a-8818-2ce617fe383e" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/1168d929-9496-474a-92f2-cb633a104ce5" width="60"> |     `b0+1`     |                                                                                                                      |    None     | `+0` `+1`                               |
-| Exterior |   4   | `i4`  | `d1` (square) with three unfilled intern corners on the north-west, north-east and south-east corners | <img src="https://github.com/lomination/Powerrules/assets/92266764/9a2fa270-e825-4232-b11d-a687629414c7" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/6ee55429-5136-4fbf-bcc5-83addd03a66e" width="60"> |     `b1+3`     |                                                                                                                      |    None     | `+0` `+1` `+2` `+3`                     |
-| Exterior |   5   | `i5`  | `d1` (square) with four unfilled intern corners on each of the corners                                | <img src="https://github.com/lomination/Powerrules/assets/92266764/25d49c93-c10e-425c-949b-10ae5d4b8e92" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/224f7ca7-4628-45d0-b17b-32e4e5a7618a" width="60"> |      `b2`      |                                                                                                                      |    None     | `+0`                                    |
-| Exterior |   6   | `i6`  | `d2` (T) with one unfilled intern corner on the south-west corner                                     | <img src="https://github.com/lomination/Powerrules/assets/92266764/69df4619-d106-4d91-82fd-ecdcb35dae9b" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/eadb7b6d-d03e-43fb-a8d9-bde6466fde81" width="60"> |     `b3+1`     |                                                                                                                      |    None     | `+0` `+1` `+2` `+3` `-0` `-1` `-2` `-3` |
-| Exterior |   7   | `i7`  | `d2` (T) with two unfilled intern corners on the south-west and south-east corners                    | <img src="https://github.com/lomination/Powerrules/assets/92266764/f9ce7159-fc86-4783-b503-f460cf1141c3" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/b72560e7-6ef5-484c-b948-7b4ea75b2d5e" width="60"> |     `60+1`     |                                                                                                                      |    None     | `+0` `+1` `+2` `+3`                     |
-| Exterior |   8   | `i8`  | `d3` (angle) with one unfilled intern corner on the south-east corner                                 | <img src="https://github.com/lomination/Powerrules/assets/92266764/2ba8c0a9-54cc-4dcb-8031-34f32f318138" width="100"> | <img src="https://github.com/lomination/Powerrules/assets/92266764/3cb5cb6b-d268-4be6-adb4-a30743be9af2" width="60"> |      `b4`      |                                                                                                                      |    None     | `+0` `+1` `+2` `+3`                     |
+|      Mode       | Description                                                                                  |             Diagram             | Placed rotations                                      |                               `grass_main_0.7.png`                                |                               `amazing_freeze.png`                                |
+| :-------------: | :------------------------------------------------------------------------------------------- | :-----------------------------: | :---------------------------------------------------- | :-------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------: |
+| Default (`d1`)  | A full tile with no borders (square)                                                         | [![](imgs/d1.svg)](imgs/d1.svg) | `+0`                                                  |  [![](imgs/grass_main_0.7/d1-1p0.png)](imgs/grass_main_0.7/d1-1p0.png)<br>`1+0`   |  [![](imgs/amazing_freeze/d1-1p0.png)](imgs/amazing_freeze/d1-1p0.png)<br>`1+0`   |
+| Default (`d2`)  | A full tile with a border on the nothern side (T)                                            | [![](imgs/d2.svg)](imgs/d2.svg) | `+0` `+1` `+2` `+3`                                   | [![](imgs/grass_main_0.7/d2-14p1.png)](imgs/grass_main_0.7/d2-14p1.png)<br>`14+1` |  [![](imgs/amazing_freeze/d2-1p0.png)](imgs/amazing_freeze/d2-1p0.png)<br>`1+0`   |
+| Default (`d3`)  | A full tile with borders on the northern and western sides (angle)                           | [![](imgs/d3.svg)](imgs/d3.svg) | `+0` `+1` `+2` `+3`                                   | [![](imgs/grass_main_0.7/d3-24p1.png)](imgs/grass_main_0.7/d3-24p1.png)<br>`24+1` | [![](imgs/amazing_freeze/d3-20p0.png)](imgs/amazing_freeze/d3-20p0.png)<br>`20+0` |
+| Default (`d4`)  | A full tile with borders on the eastern and western sides (pipe)                             | [![](imgs/d4.svg)](imgs/d4.svg) | `+0` `+1`                                             | [![](imgs/grass_main_0.7/d4-75p1.png)](imgs/grass_main_0.7/d4-75p1.png)<br>`75+1` |  [![](imgs/amazing_freeze/d4-1p0.png)](imgs/amazing_freeze/d4-1p0.png)<br>`1+0`   |
+| Default (`d5`)  | A full tile with borders on the northern, eastern and western sides (end)                    | [![](imgs/d5.svg)](imgs/d5.svg) | `+0` `+1` `+2` `+3`                                   | [![](imgs/grass_main_0.7/d5-76p2.png)](imgs/grass_main_0.7/d5-76p2.png)<br>`76+2` | [![](imgs/amazing_freeze/d5-30p0.png)](imgs/amazing_freeze/d5-30p0.png)<br>`30+0` |
+| Default (`d6`)  | A full tile with borders on each of the sides (ball)                                         | [![](imgs/d6.svg)](imgs/d6.svg) | `+0`                                                  | [![](imgs/grass_main_0.7/d6-52p0.png)](imgs/grass_main_0.7/d6-52p0.png)<br>`52+0` | [![](imgs/amazing_freeze/d6-50p0.png)](imgs/amazing_freeze/d7-50p0.png)<br>`50+0` |
+| Default (`d7`)  | A full tile with borders on each of the sides and a filled top-left corner                   | [![](imgs/d7.svg)](imgs/d7.svg) | None (normal mode)<br>`+0` `+1` `+2` `+3` (soft mode) |                                                                                   | [![](imgs/amazing_freeze/d7-40p1.png)](imgs/amazing_freeze/d7-40p1.png)<br>`40+1` |
+| Default (`d8`)  | A full tile with borders on each of the sides and filled top-left and bottom-right corners   | [![](imgs/d8.svg)](imgs/d8.svg) | None (normal mode)<br>`+0` `+1` (soft mode)           |                                                                                   | [![](imgs/amazing_freeze/d8-60p0.png)](imgs/amazing_freeze/d8-60p0.png)<br>`60+0` |
+| External (`e1`) | An empty tile with one filled extern corner on the north-west corner                         | [![](imgs/e1.svg)](imgs/e1.svg) | `+0` `+1` `+2` `+3`                                   |                                                                                   | [![](imgs/amazing_freeze/e1-21p0.png)](imgs/amazing_freeze/e1-21p0.png)<br>`21+0` |
+| External (`e2`) | An empty tile with two filled extern corners on the north-east and north-west corners        | [![](imgs/e2.svg)](imgs/e2.svg) | `+0` `+1` `+2` `+3`                                   |                                                                                   | [![](imgs/amazing_freeze/e2-31p0.png)](imgs/amazing_freeze/e2-31p0.png)<br>`31+0` |
+| External (`e3`) | An empty tile with four filled extern corners on each of the corners                         | [![](imgs/e3.svg)](imgs/e3.svg) | `+0` `+1` `+2` `+3` (normal mode)<br>None (soft mode) |                                                                                   | [![](imgs/amazing_freeze/e3-41p0.png)](imgs/amazing_freeze/e3-41p0.png)<br>`41+0` |
+| External (`e4`) | An empty tile with four filled extern corners on each of the corners                         | [![](imgs/e4.svg)](imgs/e4.svg) | `+0`                                                  |                                                                                   | [![](imgs/amazing_freeze/e4-51p0.png)](imgs/amazing_freeze/e4-51p0.png)<br>`51+0` |
+| External (`e5`) | An empty tile with four filled extern corners on each of the corners                         | [![](imgs/e5.svg)](imgs/e5.svg) | `+0` `+1` (normal mode)<br>None (soft mode)           |                                                                                   | [![](imgs/amazing_freeze/e5-61p0.png)](imgs/amazing_freeze/e5-61p0.png)<br>`61+0` |
+| Internal (`i1`) | `d1` with one unfilled intern corner on the north-west corner                                | [![](imgs/i1.svg)](imgs/i1.svg) | `+0` `+1` `+2` `+3`                                   | [![](imgs/grass_main_0.7/i1-35p2.png)](imgs/grass_main_0.7/i1-35p2.png)<br>`35+2` |                                                                                   |
+| Internal (`i2`) | `d1` with two unfilled intern corners on the north-west and north-east corners               | [![](imgs/i2.svg)](imgs/i2.svg) | `+0` `+1` `+2` `+3`                                   | [![](imgs/grass_main_0.7/i2-85p2.png)](imgs/grass_main_0.7/i2-85p2.png)<br>`85+2` |                                                                                   |
+| Internal (`i3`) | `d1` with two unfilled intern corners on the north-west and south-east corners               | [![](imgs/i3.svg)](imgs/i3.svg) | `+0` `+1`                                             | [![](imgs/grass_main_0.7/i3-b1p3.png)](imgs/grass_main_0.7/i3-b1p3.png)<br>`b1+3` |                                                                                   |
+| Internal (`i4`) | `d1` with three unfilled intern corners on the north-west, north-east and south-east corners | [![](imgs/i4.svg)](imgs/i4.svg) | `+0` `+1` `+2` `+3`                                   | [![](imgs/grass_main_0.7/i4-b2p0.png)](imgs/grass_main_0.7/i4-b2p0.png)<br>`b2+0` |                                                                                   |
+| Internal (`i5`) | `d1` with four unfilled intern corners on each of the corners                                | [![](imgs/i5.svg)](imgs/i5.svg) | `+0`                                                  | [![](imgs/grass_main_0.7/i5-b0p1.png)](imgs/grass_main_0.7/i5-b0p1.png)<br>`b0+1` |                                                                                   |
+| Internal (`i6`) | `d2` with one unfilled intern corner on the south-west corner                                | [![](imgs/i6.svg)](imgs/i6.svg) | `+0` `+1` `+2` `+3` `-0` `-1` `-2` `-3`               | [![](imgs/grass_main_0.7/i6-60p1.png)](imgs/grass_main_0.7/i6-60p1.png)<br>`60+1` |                                                                                   |
+| Internal (`i7`) | `d2` with two unfilled intern corners on the south-west and south-east corners               | [![](imgs/i7.svg)](imgs/i7.svg) | `+0` `+1` `+2` `+3`                                   | [![](imgs/grass_main_0.7/i7-b4p0.png)](imgs/grass_main_0.7/i7-b4p0.png)<br>`b4+0` |                                                                                   |
+| Internal (`i8`) | `d3` with one unfilled intern corner on the south-east corner                                | [![](imgs/i8.svg)](imgs/i8.svg) | `+0` `+1` `+2` `+3`                                   | [![](imgs/grass_main_0.7/i8-b3p1.png)](imgs/grass_main_0.7/i8-b3p1.png)<br>`b3+1` |                                                                                   |
 
-You can give less than the expected number of tiles in the `with` statement, for instance by giving only `d1`, `d2` and `d3` to make a simple grass main. The following tile slots (`d4`, `d5` and `d6` in the example) will be ignored. If you would like to skip a tile slot, you can give a tile by default like the `d1` in the slot you would like to skip.
+You can give less than the expected number of tiles in the `with`, `withexternal` and `withinternal` statement, for instance by giving only `d1`, `d2` and `d3` to make a simple grass main. The following tile slots (`d4`, `d5` and `d6` in the example) will be ignored. If you would like to skip a tile slot, you can give a tile by default like the `d1` in the slot you would like to skip.
+
+For instance, these are the right way to use the shadow command:
+
+```
+shadow
+    with <d1> <d2> <d3>
+    if o is full
+```
+
+```
+shadow
+    with
+        <d1> <d2> <d3> <d4> <d5> <d6>
+    withinternal
+        <i1> <i2> <i3> <i4> <i5> <i6> <i7> <i8>
+    if
+        o is full &
+```
 
 ## Examples
 
 Here are the complete form of the example of the table above:
+
 ```
 // grass_main_0.7.png tileset
 shadow
-  with
-    1+0 14+1 24+1 75+1 76+2 52+0 // default
-    35+2 85+2 b0+1 b1+3 b2 b3+1 60+1 b4+0 // interior
-  if 0 0 is full
-  type -e+i
+    with
+        1+0 14+1 24+1 75+1 76+2 52+0
+    withinternal
+        35+2 85+2 b0+1 b1+3 b2 b3+1 60+1 b4+0
+    if 0 0 is full
+    mode normal
 ```
+
 ```
 // amazing_freeze.png tileset
+
+[normal]
+
 shadow
-  with
-    1+0 1+0 1+0 20+0 30+0 50+0 // default
-    21+0 31+0 51+0 // exterior
-  if 0 0 is full &
-    0 0 isnot 21+0 | 31+0 | 51+0 // consider external corners as empty tiles
-  type +e-i
+    with
+        1+0 1+0 20+0 1+0 30+0 50+0
+    withexternal
+        21+0 31+0 41+0 51+0 61+1
+    if
+        0 0 is full &
+        // consider external corners as empty tiles:
+        0 0 isnot 21* | 31* | 41* | 51* | 61*
+    mode normal
+
+[soft]
+
+shadow
+    with
+        1+0 1+0 20+0 1+0 30+0 50+0 40+1 60+0
+    withexternal
+        21+0 31+0 51+0
+    if
+        0 0 is full &
+        // consider external corners as empty tiles:
+        0 0 isnot 21* | 31* | 41* | 51* | 61*
+    mode soft
 ```
 
-Note that due to a bug in the DDNet client, internal corners may not be rendered in the editor when the rule is applied. An issue has been opened [here](https://github.com/ddnet/ddnet/issues/8134).
-
+Note that due to a bug in the DDNet client, external corners may not be rendered in the editor when the rule is applied. An issue has been opened [here](https://github.com/ddnet/ddnet/issues/8134).

@@ -1,0 +1,21 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 159.9968064469955 163.14280209748964" width="159.9968064469955" height="163.14280209748964" filter="invert(93%) hue-rotate(180deg)">
+  <!-- svg-source:excalidraw -->
+  
+  <defs>
+    <style class="style-fonts">
+      @font-face {
+        font-family: "Virgil";
+        src: url("https://excalidraw.com/Virgil.woff2");
+      }
+      @font-face {
+        font-family: "Cascadia";
+        src: url("https://excalidraw.com/Cascadia.woff2");
+      }
+      @font-face {
+        font-family: "Assistant";
+        src: url("https://excalidraw.com/Assistant-Regular.woff2");
+      }
+    </style>
+    
+  </defs>
+  <g stroke-linecap="round" transform="translate(10 10) rotate(0 69.99840322349775 71.57140104874482)"><path d="M0 0 C41.73 -2.93, 79.84 -0.3, 140 0 M140 0 C140.99 46.27, 142.02 94.46, 140 143.14 M140 143.14 C94.77 142.8, 50.96 143.15, 0 143.14 M0 143.14 C-2.29 87.38, -1.4 31.68, 0 0" stroke="#1e1e1e" stroke-width="2.5" fill="none" stroke-dasharray="1.5 8"></path></g><g stroke-linecap="round"><g transform="translate(75.01724344354852 80.26056952770548) rotate(0 -0.2621663042078808 36.178949980684195)"><path d="M0 0 C0.25 16.94, 0.36 36.33, -0.52 72.36 M0 0 C1.06 19.36, -0.72 39.28, -0.52 72.36" stroke="#e03131" stroke-width="4" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(18.389321734651503 19.962319559898503) rotate(0 0.5243326084157047 65.0172434435484)"><path d="M0 0 C0.41 39.7, 2.61 81.79, 1.05 130.03 M0 0 C-0.39 35.37, -0.78 69.65, 1.05 130.03" stroke="#2f9e44" stroke-width="4" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(17.864989126235855 21.535317385145646) rotate(0 60.03608366359913 0.26216630420785236)"><path d="M0 0 C24.13 0.37, 49.81 1.38, 120.07 0.52 M0 0 C29.18 -0.76, 58.08 -0.97, 120.07 0.52" stroke="#2f9e44" stroke-width="4" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(137.937156453434 20.486652168314208) rotate(0 0.5243326084157616 64.23074453092484)"><path d="M0 0 C1.75 41.21, 0.39 84.23, 1.05 128.46 M0 0 C0 31.06, 0.13 63.23, 1.05 128.46" stroke="#2f9e44" stroke-width="4" fill="none"></path></g></g><mask></mask></svg>

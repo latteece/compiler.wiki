@@ -1,0 +1,21 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163.5651642012955 165.87104645182728" width="163.5651642012955" height="165.87104645182728" filter="invert(93%) hue-rotate(180deg)">
+  <!-- svg-source:excalidraw -->
+  
+  <defs>
+    <style class="style-fonts">
+      @font-face {
+        font-family: "Virgil";
+        src: url("https://excalidraw.com/Virgil.woff2");
+      }
+      @font-face {
+        font-family: "Cascadia";
+        src: url("https://excalidraw.com/Cascadia.woff2");
+      }
+      @font-face {
+        font-family: "Assistant";
+        src: url("https://excalidraw.com/Assistant-Regular.woff2");
+      }
+    </style>
+    
+  </defs>
+  <g stroke-linecap="round" transform="translate(13.568357754299996 10.177493433395426) rotate(0 69.99840322349775 71.57140104874482)"><path d="M0 0 C41.73 -2.93, 79.84 -0.3, 140 0 M140 0 C140.99 46.27, 142.02 94.46, 140 143.14 M140 143.14 C94.77 142.8, 50.96 143.15, 0 143.14 M0 143.14 C-2.29 87.38, -1.4 31.68, 0 0" stroke="#1e1e1e" stroke-width="2.5" fill="none" stroke-dasharray="1.5 8"></path></g><g stroke-linecap="round"><g transform="translate(11.711327763274312 152.39655634944677) rotate(0 0.8030599987178562 -71.33849655276805)"><path d="M2.03 3.47 C-1.81 -59.24, -1.05 -110.25, 1.45 -139.65 M-1.71 0.5 C0.1 -52.21, -0.91 -104.73, 1.29 -142.4" stroke="#e03131" stroke-width="4" fill="none"></path></g><g transform="translate(11.711327763274312 152.39655634944677) rotate(0 0.8030599987178562 -71.33849655276805)"><path d="M10.05 -116.89 C4.6 -129.76, 1.65 -136.7, 1.21 -140.88 M8.18 -118.38 C6.4 -126.96, 2.7 -135.47, 1.13 -142.26" stroke="#e03131" stroke-width="4" fill="none"></path></g><g transform="translate(11.711327763274312 152.39655634944677) rotate(0 0.8030599987178562 -71.33849655276805)"><path d="M-7.04 -117.47 C-5.82 -129.97, -2.1 -136.68, 1.21 -140.88 M-8.91 -118.96 C-4.32 -127.37, -1.64 -135.66, 1.13 -142.26" stroke="#e03131" stroke-width="4" fill="none"></path></g></g><mask></mask></svg>

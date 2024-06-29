@@ -12,15 +12,15 @@ The index of a tile can be seen as its position, i.e. the index of its row follo
 
 ## Direction
 
-Direction allows you to specify the orientation of a tile. In most cases it must be specified immediately after the index of a tile. It can also be as it is in [rotate statement](Command#rotate-statement). In the general case, a direction consists of a sign (`+` or `-`) and a number between `0` and `3`. The operation of the direction on this form can be explained as follows. If no direction is specified after a tile, it is set to `+0` by default.
+Direction allows you to specify the orientation of a tile. In most cases it must be specified immediately after the index of a tile. It can also be as it is in [rotate statement](Commands#rotate-statement). In the general case, a direction consists of a sign (`+` or `-`) and a number between `0` and `3`. The operation of the direction on this form can be explained as follows. If no direction is specified after a tile, it is set to `+0` by default.
 
 A tile can be represented by a square on which we draw an arrow from the upper left corner to the upper right corner. This is a tile with a default direction of `+0`.
 
-![dir plus zero](https://github.com/lomination/Powerrules/assets/92266764/60acbd30-836e-4e48-84f0-eb2ea0c689e6)
+[![](imgs/p0.svg)](imgs/p0.svg)
 
 If the sign is `-`, the arrow is reversed. This is a tile with direction `-0`. It corresponds to a horizontal flip, marked `XFLIP` in the DDNet rules language.
 
-![dir minus zero](https://github.com/lomination/Powerrules/assets/92266764/216407a7-1e11-4939-a4fe-2f65aabccd56)
+[![](imgs/m0.svg)](imgs/m0.svg)
 
 Note that `+0` and `-0` are **not the same**.
 
@@ -30,13 +30,53 @@ The number then defines the number of 90 degree rotations
 
 Here is a table of examples with more details.
 
-| Direction | Corresponding transformations                    | Equivalent in DDNet rules |                                                        Diagram                                                        |
-| :-------: | :----------------------------------------------- | :------------------------ | :-------------------------------------------------------------------------------------------------------------------: |
-|   `+0`    | None                                             | `NONE`                    | <img src="https://github.com/lomination/Powerrules/assets/92266764/60acbd30-836e-4e48-84f0-eb2ea0c689e6" width="100"> |
-|   `+1`    | Clockwise rotation                               | `ROTATE`                  | <img src="https://github.com/lomination/Powerrules/assets/92266764/b17ae830-f6ba-40ba-9cf2-f72718b34928" width="100"> |
-|   `+2`    | Clockwise rotation twice                         | `XFLIP YFLIP`             | <img src="https://github.com/lomination/Powerrules/assets/92266764/67eb32f2-1ea6-4461-b13f-1fcbea36c2c3" width="100"> |
-|   `+3`    | Clockwise rotation three times                   | `XFLIP YFLIP ROTATE`      | <img src="https://github.com/lomination/Powerrules/assets/92266764/814097aa-88fa-4976-a631-ff0e09fd9f06" width="100"> |
-|   `-0`    | Horizontal flip                                  | `XFLIP`                   | <img src="https://github.com/lomination/Powerrules/assets/92266764/216407a7-1e11-4939-a4fe-2f65aabccd56" width="100"> |
-|   `-1`    | Horizontal flip and anticlockwise rotation       | `YFLIP ROTATE`            | <img src="https://github.com/lomination/Powerrules/assets/92266764/b8d5a070-dabe-4c75-936a-f81a11b04a0b" width="100"> |
-|   `-2`    | Horizontal flip and anticlockwise rotation twice | `YFLIP`                   | <img src="https://github.com/lomination/Powerrules/assets/92266764/6eacfa27-b038-4045-9bae-1de9e3b8e09e" width="100"> |
-|   `-3`    | Horizontal flip and anticlockwise rotation twice | `XFLIP ROTATE`            | <img src="https://github.com/lomination/Powerrules/assets/92266764/4a587015-6fa4-4bb0-ac41-832af0b9d3b0" width="100"> |
+| Direction | Corresponding transformations                    | Equivalent in DDNet rules |             Diagram             |
+| :-------: | :----------------------------------------------- | :------------------------ | :-----------------------------: |
+|   `+0`    | None                                             | `NONE`                    | [![](imgs/p0.svg)](imgs/p0.svg) |
+|   `+1`    | Clockwise rotation                               | `ROTATE`                  | [![](imgs/p1.svg)](imgs/p1.svg) |
+|   `+2`    | Clockwise rotation twice                         | `XFLIP YFLIP`             | [![](imgs/p2.svg)](imgs/p2.svg) |
+|   `+3`    | Clockwise rotation three times                   | `XFLIP YFLIP ROTATE`      | [![](imgs/p3.svg)](imgs/p3.svg) |
+|   `-0`    | Horizontal flip                                  | `XFLIP`                   | [![](imgs/m0.svg)](imgs/m0.svg) |
+|   `-1`    | Horizontal flip and anticlockwise rotation       | `YFLIP ROTATE`            | [![](imgs/m1.svg)](imgs/m1.svg) |
+|   `-2`    | Horizontal flip and anticlockwise rotation twice | `YFLIP`                   | [![](imgs/m2.svg)](imgs/m2.svg) |
+|   `-3`    | Horizontal flip and anticlockwise rotation twice | `XFLIP ROTATE`            | [![](imgs/m3.svg)](imgs/m3.svg) |
+
+## Tile matcher
+
+A tile matcher is used to test whether the given position in the layer has a certain id and a certain direction (see [generic matcher](Condition#generic-matcher)). It is built as a tile, with a tile [index](#index) and a tile [direction](#direction). However, its index can be eihter a regular [tile index](#index) or an [outside index](#outside-index), and its direction, either a regular [tile direction](#direction) or an ['any direction' wildcard](#any-direction).
+
+### Outside index
+
+As mentioned above, **only in the case of a [tile matcher](#tile-matcher)**, an [index](#index) can also be `-1` or `outside` to test if the given [relative position](Condition#position) is not outside the layer.
+
+For instance, the following condition test whether the default/current position (`0 0`) is on the first line of the tile layer. To do so, it checks if the tile above it is outside the layer and if the tile at the position `0 0` is not outside the layer:
+
+```
+<command>
+    ...
+    if
+        0 0 isnot outside &
+        0 -1 is outside
+```
+
+### Any direction
+
+As mentioned above, **only in the case of a [tile matcher](#tile-matcher)**, a [direction](#direction) can also be the `*` wildcard which means 'any direction'. It can be used to test if a given [relative position](Condition#position) contains a given tile regardless of its direction.
+
+For instance, to check whether the default position (`0 0`) contains a tile with `6` as index, you can use:
+
+```
+<command>
+    ...
+    if 0 0 is 6*
+```
+
+Note that `<index>*` is equivalent to `<index>+0 | <index>+1 | <index>+2 | <index>+3 | <index>-0 | <index>-1 | <index>-2 | <index>-3` meaning that the command above can also be written as follows. However, this form should not be used because it is less easy to understand and less fast to write.
+
+```
+<command>
+    ...
+    if 0 0 is 6+0 | 6+1 | 6+2 | 6+3 | 6-0 | 6-1 | 6-2 | 6-3
+```
+
+**Only in the case of tile matchers**, not specifying the direction will result in `*` and not `+0` (as the tile's default direction). It means that `if <pos> is 6` is the same as `if <pos> is 6*` but not as `if <pos> is 6+0`. In the latter case, the direction of the tile at the given position will be checked (to ensure that it is equal to `+0`).
