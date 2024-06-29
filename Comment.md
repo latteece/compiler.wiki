@@ -6,13 +6,13 @@ The comment must follow a few rules to be valid (and not generate an error). The
 - rule 3: it must not be inside another command
 - rule 4: it must start with a hash character `#`
 
-| Example                                                                                   |                Rule 1                |                Rule 2                |                Rule 3                |                Rule 4                |
-| :---------------------------------------------------------------------------------------- | :----------------------------------: | :----------------------------------: | :----------------------------------: | :----------------------------------: |
-| <pre>[rule]<br># reset with basic tile<br>replace<br>  with 1<br>  if 0 0 is full</pre>   | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> |
-| <pre>[rule]<br>replace # reset with basic tile<br>  with 1<br>  if 0 0 is full</pre>      |  &#10060; <span style="color:red">No</span>   | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> |
-| <pre># reset with basic tile<br>[rule]<br>replace<br>  with 1<br>  if 0 0 is full</pre>   | &#128994; <span style="color:green">Yes</span> |  &#10060; <span style="color:red">No</span>   | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> |
-| <pre>[rule]<br>replace<br># reset with basic tile<br>  with 1<br>  if 0 0 is full</pre>   | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> |  &#10060; <span style="color:red">No</span>   | &#128994; <span style="color:green">Yes</span> |
-| <pre>[rule]<br>  # reset with basic tile<br>replace<br>  with 1<br>  if 0 0 is full</pre> | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> |  &#10060; <span style="color:red">No</span>   |
+| Example                                                                                   |    Rule 1     |    Rule 2     |    Rule 3     |    Rule 4     |
+| :---------------------------------------------------------------------------------------- | :-----------: | :-----------: | :-----------: | :-----------: |
+| <pre>[rule]<br># reset with basic tile<br>replace<br>  with 1<br>  if 0 0 is full</pre>   | &#128994; Yes | &#128994; Yes | &#128994; Yes | &#128994; Yes |
+| <pre>[rule]<br>replace # reset with basic tile<br>  with 1<br>  if 0 0 is full</pre>      |  &#10060; No  | &#128994; Yes | &#128994; Yes | &#128994; Yes |
+| <pre># reset with basic tile<br>[rule]<br>replace<br>  with 1<br>  if 0 0 is full</pre>   | &#128994; Yes |  &#10060; No  | &#128994; Yes | &#128994; Yes |
+| <pre>[rule]<br>replace<br># reset with basic tile<br>  with 1<br>  if 0 0 is full</pre>   | &#128994; Yes | &#128994; Yes |  &#10060; No  | &#128994; Yes |
+| <pre>[rule]<br>  # reset with basic tile<br>replace<br>  with 1<br>  if 0 0 is full</pre> | &#128994; Yes | &#128994; Yes | &#128994; Yes |  &#10060; No  |
 
 ## Warning
 

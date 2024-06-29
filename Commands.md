@@ -38,11 +38,11 @@ Note that the order of the statement is not important and does not change the be
 
 For a certain command, some statements are required, some are optional and some must not be used in it, as shown in the following table:
 
-| Command            |       [With](#with-statement)        |      [Apply](#apply-statement)       |         [On](#on-statement)          |      [Using](#using-statement)       |    [Neutral](#neutral-statement)     |          [If](#if-statement)          |      [Random](#random-statement)      |      [Rotate](#rotate-statement)      |        [Mode](#mode-statement)        |
-| :----------------- | :----------------------------------: | :----------------------------------: | :----------------------------------: | :----------------------------------: | :----------------------------------: | :-----------------------------------: | :-----------------------------------: | :-----------------------------------: | :-----------------------------------: |
-| [Replace](Replace) | &#128994; <span style="color:green">Yes</span> |  &#10060; <span style="color:red">No</span>   |  &#10060; <span style="color:red">No</span>   |  &#10060; <span style="color:red">No</span>   |  &#10060; <span style="color:red">No</span>   | &#129000; <span style="color:yellow">Opt</span> | &#129000; <span style="color:yellow">Opt</span> | &#129000; <span style="color:yellow">Opt</span> |   &#10060; <span style="color:red">No</span>   |
-| [Shadow](Shadow)   | &#128994; <span style="color:green">Yes</span> |  &#10060; <span style="color:red">No</span>   |  &#10060; <span style="color:red">No</span>   |  &#10060; <span style="color:red">No</span>   |  &#10060; <span style="color:red">No</span>   | &#129000; <span style="color:yellow">Opt</span> |   &#10060; <span style="color:red">No</span>   |   &#10060; <span style="color:red">No</span>   | &#129000; <span style="color:yellow">Opt</span> |
-| [Shape](Shape)     |  &#10060; <span style="color:red">No</span>   | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> | &#128994; <span style="color:green">Yes</span> |   &#10060; <span style="color:red">No</span>   | &#128994; <span style="color:green">Yes</span>  | &#129000; <span style="color:yellow">Opt</span> |   &#10060; <span style="color:red">No</span>   |
+| Command            | [with](#with-statement) | [apply](#apply-statement) | [on](#on-statement) | [using](#using-statement) | [neutral](#neutral-statement) | [withexternal](#withexternal-statement) | [withinternal](#withinternal-statement) | [if](#if-statement) | [random](#random-statement) | [rotate](#rotate-statement) | [mode](#mode-statement) |
+| :----------------- | :---------------------: | :-----------------------: | :-----------------: | :-----------------------: | :---------------------------: | :-------------------------------------: | :-------------------------------------: | :-----------------: | :-------------------------: | :-------------------------: | :---------------------: |
+| [Replace](Replace) |      &#128994; Yes      |        &#10060; No        |     &#10060; No     |        &#10060; No        |          &#10060; No          |               &#10060; No               |               &#10060; No               |    &#129000; Opt    |        &#129000; Opt        |        &#129000; Opt        |       &#10060; No       |
+| [Shadow](Shadow)   |      &#128994; Yes      |        &#10060; No        |     &#10060; No     |        &#10060; No        |          &#10060; No          |              &#129000; Opt              |              &#129000; Opt              |    &#129000; Opt    |         &#10060; No         |         &#10060; No         |      &#129000; Opt      |
+| [Shape](Shape)     |       &#10060; No       |       &#128994; Yes       |    &#128994; Yes    |       &#128994; Yes       |         &#128994; Yes         |               &#10060; No               |               &#10060; No               |     &#10060; No     |        &#128994; Yes        |        &#129000; Opt        |       &#10060; No       |
 
 Note that the [comment](Comment) is not in the above table because although it is considered as a command, it is not structured in statements as others. Check out the [comment page](Comment) for more information about it.
 
@@ -184,6 +184,12 @@ The rotations can be seperated by spaces but it is optional:
 ### Mode statement
 
 The `mode` statement is used to specify the [mode](Mode) of a [shadow](Shadow) command. It determines whether smoother external corners should be placed (`soft`) or not (`normal`).
+
+```
+<command>
+    ...
+    mode <mode>
+```
 
 ```
 <command>
