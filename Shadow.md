@@ -10,7 +10,9 @@ The shadow command allows you to easilly create freeze-like or grass-like shapes
 | [`if` statement](Commands#if-statement)                     | &#129000;&nbsp;Opt | A non-empty sequence of [condition](Condition) | The command will only place tiles if all conditions are met. By default, no conditions are required for the command to place tiles                       | `if 0 0 is full & 1 0 isnot 8` |
 | [`mode` statement](Commands#mode-statement)                 | &#129000;&nbsp;Opt | A shadow [mode](Mode)                          | This determines whether smoother external corners should be placed (`soft`) or not (`normal`). By default, is is set to `normal` so they are not placed. | `mode soft`                    |
 
-The default `d` tiles in the `with` statement, the external `e` tiles in the `withexternal` statement and the internal `i` tiles in the `withinternal` statement must follow the order of the following table. This order may depend on the mode of the shadow. For example, `e3` adn `e5` must be skipped when the mode statement is set to `soft`. The table also shows examples of the two main situations of the usage of the shadow command (a grass main tileset: `grass_main_0.7.png`, and a freeze tileset: `amazing_freeze.png`).
+The default `d` tiles in the `with` statement, the external `e` tiles in the `withexternal` statement and the internal `i` tiles in the `withinternal` statement must follow the order of the following table. This order may depend on the mode of the shadow. For example, `e3` adn `e5` must be skipped when the mode statement is set to `soft`. 
+
+The table also shows examples of the two main situations of the usage of the shadow command (a grass main tileset: `grass_main_0.7.png`, and a freeze tileset: `amazing_freeze.png`).
 
 |      Mode       | Description                                                                                  |             Diagram             | Placed rotations                                      |                               `grass_main_0.7.png`                                |                               `amazing_freeze.png`                                |
 | :-------------: | :------------------------------------------------------------------------------------------- | :-----------------------------: | :---------------------------------------------------- | :-------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------: |
@@ -36,7 +38,11 @@ The default `d` tiles in the `with` statement, the external `e` tiles in the `wi
 | Internal (`i7`) | `d2` with two unfilled intern corners on the south-west and south-east corners               | [![](imgs/i7.svg)](imgs/i7.svg) | `+0` `+1` `+2` `+3`                                   | [![](imgs/grass_main_0.7/i7-b4p0.png)](imgs/grass_main_0.7/i7-b4p0.png)<br>`b4+0` |                                                                                   |
 | Internal (`i8`) | `d3` with one unfilled intern corner on the south-east corner                                | [![](imgs/i8.svg)](imgs/i8.svg) | `+0` `+1` `+2` `+3`                                   | [![](imgs/grass_main_0.7/i8-b3p1.png)](imgs/grass_main_0.7/i8-b3p1.png)<br>`b3+1` |                                                                                   |
 
-You can give less than the expected number of tiles in the `with`, `withexternal` and `withinternal` statement, for instance by giving only `d1`, `d2` and `d3` to make a simple grass main. The following tile slots (`d4`, `d5` and `d6` in the example) will be ignored. If you would like to skip a tile slot, you can give a tile by default like the `d1` in the slot you would like to skip.
+> [!NOTE]
+> You can give less than the expected number of tiles in the `with`, `withexternal` and `withinternal` statements, for instance by giving only `d1`, `d2` and `d3` to make a simple grass main. The following tile slots (`d4`, `d5` and `d6` in the example) will be ignored.
+
+> [!TIP]
+> If you would like to skip a tile slot, you can give a tile by default like the `d1` in the slot you would like to skip.
 
 For instance, these are the right way to use the shadow command:
 
@@ -53,8 +59,11 @@ shadow
     withinternal
         <i1> <i2> <i3> <i4> <i5> <i6> <i7> <i8>
     if
-        o is full &
+        o is full
 ```
+
+> [!NOTE]
+> Note that due to a bug in the DDNet client concerning the way the shape command is translated, external corners may not be rendered in the editor when the rule is applied. An issue has been opened [here](https://github.com/ddnet/ddnet/issues/8134).
 
 ## Examples
 
@@ -100,5 +109,3 @@ shadow
         0 0 isnot 21* | 31* | 41* | 51* | 61*
     mode soft
 ```
-
-Note that due to a bug in the DDNet client, external corners may not be rendered in the editor when the rule is applied. An issue has been opened [here](https://github.com/ddnet/ddnet/issues/8134).

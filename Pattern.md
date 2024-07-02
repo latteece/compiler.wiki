@@ -4,28 +4,29 @@ It needs a [dictionary](Dictionary) provided through an [`using` statement](Comm
 
 ## Syntax
 
-A pattern must be rectangular. Its length (x-size) is defined by the lenght of the first line (excluding spaces) and its width (y-size) is define by the number of lines. If another line has more elements, the surplus might not be taken into consideration. If another line has less elements, it might generate an error.
+A pattern must be rectangular. Its length (x-size) is defined by the lenght of the first line and its width (y-size) is define by the number of lines. If another line has more elements, the surplus might not be taken into consideration. If another line has less elements, it might generate an error.
 
 All Unicode characters are allowed.
 
-Spaces are optional between the characters and can be used for a better rendering. For instance, these are valid patterns that are equal:
-
-```
-T #
-# T
-R R
-```
-
-```
-T#
-#T
-RR
-```
-
-```
-T     #
-#  T
-R              R
-```
-
-*The first code is the recommended way to write patterns because it is the clearest one.*
+> [!NOTE]
+> In a pattern, only non-whitespace characters are considered. Spaces can optionally being used between the characters for a better rendering. For instance, these are valid patterns that are equal:
+> 
+> ```
+> T #
+> # T
+> R R
+> ```
+> 
+> ```
+> T#
+> #T
+> RR
+> ```
+> 
+> ```
+> T     #
+> #  T
+> R              R
+> ```
+> 
+> *The first code is the recommended way to write patterns because it is the clearest one.*

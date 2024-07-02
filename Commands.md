@@ -1,14 +1,10 @@
-Commands are at the center of the Powerrules language. They allow you to create DDNet rules that can be used in the DDNet client's map editor.
+Commands are at the center of the Powerrules language.
+
+They have different behaviours and once translated into DDNet rules, they allow you to automate the generation of map designs in the DDNet client's map editor.
 
 ## General syntax
 
 Commands are structured in statements that contain parameters. They must be in one of the following forms:
-
-```
-<command> <statement name> <param>
-```
-
-*The above syntax is not recommended for more than very short commands such as `replace with 1+0`.*
 
 ```
 <command>
@@ -20,6 +16,13 @@ Commands are structured in statements that contain parameters. They must be in o
     <statement name>
         <param>
 ```
+
+> [!NOTE]
+> You can also use a one-line syntax as follows but it is not recommended for more than very short commands such as `replace with 1+0`:
+> 
+> ```
+> <command> <statement name> <param>
+> ```
 
 As shown above, the indentation is necessary and consists of four spaces (or a tab character but not recommended).
 
@@ -32,7 +35,8 @@ Commands are most of the time used with multiple statements. The syntax is the s
         <param>
 ```
 
-Note that the order of the statement is not important and does not change the behaviour of the command.
+> [!NOTE]
+> The order of the statement is not important and does not change the behaviour of the command.
 
 ## Statements
 
@@ -44,7 +48,8 @@ For a certain command, some statements are required, some are optional and some 
 | [Shadow](Shadow)   |   &#128994;&nbsp;Yes    |     &#10060;&nbsp;No      |  &#10060;&nbsp;No   |     &#10060;&nbsp;No      |       &#10060;&nbsp;No        |           &#129000;&nbsp;Opt            |           &#129000;&nbsp;Opt            | &#129000;&nbsp;Opt  |      &#10060;&nbsp;No       |      &#10060;&nbsp;No       |   &#129000;&nbsp;Opt    |
 | [Shape](Shape)     |    &#10060;&nbsp;No     |    &#128994;&nbsp;Yes     | &#128994;&nbsp;Yes  |    &#128994;&nbsp;Yes     |      &#128994;&nbsp;Yes       |            &#10060;&nbsp;No             |            &#10060;&nbsp;No             |  &#10060;&nbsp;No   |     &#128994;&nbsp;Yes      |     &#129000;&nbsp;Opt      |    &#10060;&nbsp;No     |
 
-Note that the [comment](Comment) is not in the above table because although it is considered as a command, it is not structured in statements as others. Check out the [comment page](Comment) for more information about it.
+> [!NOTE]
+> The [comment](Comment) is not in the above table because although it is considered as a command, it is not structured in statements as others. Check out the [comment page](Comment) for more information about it.
 
 ### With statement
 

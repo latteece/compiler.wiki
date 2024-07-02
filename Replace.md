@@ -9,11 +9,13 @@ The [replace command](Replace) is similar to the `Index` statement of DDNet rule
 | [`random` statement](Commands#random-statement) | &#129000;&nbsp;Opt | A probability (between `0` and `1`) or a percentage of chance (between `0` and `100`) followed by a percent character `%` | The probability of the command placing a tile is set by default at `100%`, meaning it will always place a tile when the conditions are met                                                                                                                | `random 25%`                    |
 | [`rotate` statement](Commands#rotate-statement) | &#129000;&nbsp;Opt | A non-empty sequence of [direction](Tile#direction)                                                                       | When a single direction is specified, the command will rotate the tile acordingly before placing it. If multiple directions are given, it will randomly select one for each placement. By default, the only direction is `+0` which indicates no rotation | `rotate +0 +1 +2 +3`            |
 
-Be cautious as **there is no default rule**, for those familiar with DDNet rules language. Wihtout a specific condition, the replace command will indiscriminately place tiles across your layer! Therefore the condition `0 0 is full` is commonly used to ensure only tiles filled by the mapper are replaced.
+> [!WARNING]
+> Be cautious as **there is no default rule**, for those familiar with DDNet rules language. Wihtout a specific condition, the replace command will indiscriminately place tiles across your layer! Therefore the condition `0 0 is full` is commonly used to ensure only tiles filled by the mapper are replaced.
 
-Note that specifying multiple tiles in the [`with` statement](Commands#with-statement) can achieve the same effect as multiple directions in the [`rotate` statement](Commands#rotate-statement). In such cases, it is recommanded using the `rotate` statement instead. For instance, the following two options yield the same result:
-- `with 1+0 1+1` and no rotate statement (or `rotate +0` which is the default value)
-- `with 1+0` and `rotate +0 +1`
+> [!NOTE]
+> Note that specifying multiple tiles in the [`with` statement](Commands#with-statement) can achieve the same effect as multiple directions in the [`rotate` statement](Commands#rotate-statement). In such cases, it is recommanded using the `rotate` statement instead. For instance, the following two options yield the same result:
+> - `with 1+0 1+1` and no rotate statement (or `rotate +0` which is the default value)
+> - `with 1+0` and `rotate +0 +1`
 
 ## Examples
 
